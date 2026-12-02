@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>使用说明 · TourBox Studio</title>
 <style>body{margin:0;background:#f3f5f0;color:#243d34;font:16px/1.8 system-ui,sans-serif}main{max-width:850px;margin:40px auto;padding:32px;background:white;border-radius:20px}h1,h2{line-height:1.4}h2{margin-top:2em}a{color:#a45131}code{background:#edf1e9;padding:3px 6px;border-radius:4px}pre{padding:18px;background:#183b30;color:#edf1e9;overflow:auto;border-radius:12px}pre code{background:none;padding:0}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dfe6db;padding:12px;text-align:left}.note{padding:16px;background:#eef3e8;border-radius:12px}@media(max-width:650px){main{margin:0;padding:22px}}</style>
-<main><a href="./">← 返回设备控制台</a><p>TOURBOX STUDIO · 0.3.0</p><h1>连接、改键与灯光</h1>
+<main><a href="./">← 返回设备控制台</a><p>TOURBOX STUDIO · 0.3.1</p><h1>连接、改键与灯光</h1>
 <p>使用桌面 Chrome 或 Edge，通过 USB 数据线连接设备。点击“连接 USB 设备”，选择 <code>Preset Configuration</code>，确认侧栏的芯片编号和固件版本。首次建议“读取设备配置为新预设”，再修改。</p>
-<h2>选择工作模式</h2><table><tr><th>模式</th><th>原版按键与旋转</th><th>扩展键、摇杆</th></tr><tr><td>Console 模式</td><td>官方 Console 配置，经 USB 或蓝牙发送</td><td>网页配置，经 USB 键盘发送</td></tr><tr><td>网页改键模式</td><td colspan="2">全部 30 个动作由网页配置，经 USB 键盘发送，无需 Console</td></tr></table>
+<p class="note">首次连接必须点击连接按钮，在浏览器弹窗中选择 Preset Configuration 并确认。已授权的单台设备会在刷新、重新插线后自动重连；多台设备请明确选择目标。测试按键和 RGB 不需要切换 Console 模式。</p><p>0.3.1 已修正四键：UA24=C1，UA25=C2，UB34=长键，UB35=短键。</p><h2>选择工作模式</h2><table><tr><th>模式</th><th>原版按键与旋转</th><th>扩展键、摇杆</th></tr><tr><td>Console 模式</td><td>官方 Console 配置，经 USB 或蓝牙发送</td><td>网页配置，经 USB 键盘发送</td></tr><tr><td>网页改键模式</td><td colspan="2">全部 30 个动作由网页配置，经 USB 键盘发送，无需 Console</td></tr></table>
 <p>点击 PCB 图上的元件，选择普通键和修饰键，再点击“应用完整预设”。原版控件的网页映射在网页模式生效。旋钮可配置两方向、反向和每格相位；位号以实际 PCB 为准。</p>
-<h2>测试真实按键</h2><p>打开“按键测试”，点击“开始测试”，依次按下、松开设备按键，转动旋钮和移动摇杆。高亮及次数来自 MCU；点击网页图案不会增加测试次数。测试时暂停快捷键输出；结束测试后恢复。</p><p>查看电脑收到的快捷键，先结束实体测试、应用预设，再点击键盘输出测试区。普通键盘也会显示在这里，系统快捷键可能被操作系统截获。摇杆静止读数应稳定后再校准。</p>
+<h2>测试真实按键</h2><p>旋钮旁的指针随实体相位计数转动，每步示意 15°。当前摇杆还未接线，保持“摇杆已安装，启用模拟轴采样”关闭；悬空 ADC 的漂移不代表真实操作。装好后再勾选测试、校准中心并配置方向动作。</p><p>打开“按键测试”，点击“开始测试”，依次按下、松开设备按键，转动旋钮和移动摇杆。高亮及次数来自 MCU；点击网页图案不会增加测试次数。测试时暂停快捷键输出；结束测试后恢复。</p><p>查看电脑收到的快捷键，先结束实体测试、应用预设，再点击键盘输出测试区。普通键盘也会显示在这里，系统快捷键可能被操作系统截获。摇杆静止读数应稳定后再校准。</p>
 <h2>设置 RGB</h2><p>支持关闭、常亮、呼吸、彩虹和追逐，颜色、速度、亮度、1–15 颗灯数及 GRB/RGB 顺序。点击“应用灯效到设备”后设备回读确认，保留原按键映射。首次建议常亮、亮度 8。当前亮度上限 32/255。</p><p class="note">动画是浏览器预览。设备收到设置不代表实物灯珠已点亮，实际颜色、供电与接线需要观察确认。</p>
 <h2>官方 Console 通过 USB 识别</h2><p>本项目复合 USB 同时保留官方串口、扩展键盘及网页接口。Windows 上的 Console 5.12.1 需要一次可撤销的串口兼容登记。在项目目录用管理员 PowerShell 执行：</p><pre><code>python tools/usb_update.py list
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/Register-ConsoleDevice.ps1 -Serial 你的16位芯片序列号</code></pre>
@@ -15,4 +15,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/Register-ConsoleDevice
 python tools/usb_update.py flash "下载的文件.uf2" --serial 你的16位芯片序列号 --use-packaged-profile</code></pre>
 <p>普通升级默认保留设备原配置，明确使用包内预设必须加 <code>--use-packaged-profile</code>。更新器会选定芯片、校验硬件和应用分区、进入现有 Bootloader、写入并核对重启版本；网页自身不直接刷 Flash。</p>
 <h2>首次安装与恢复</h2><p>仅适用于本项目 nice!nano V2 兼容 nRF52840、Adafruit Bootloader 0.6.0、S140 6.1.1，应用区 <code>0x26000–0xAD000</code>。正常应用升级不需要按键或拆壳。首次旧应用无软件入口、应用损坏或 USB 无法枚举时，保留原有 RESET/RST-GND 快速双复位入口进入 UF2；引导器损坏则通过原有 SWD 恢复。详细命令见项目 <code>docs/USB固件升级.md</code>。</p>
-<p><a href="licenses/README.txt">第三方许可</a> · <a href="./">返回控制台</a></p></main></html>
+<p><a href="licenses/README.txt">第三方许可</a> · <a href="./">返回控制台</a></p><h2>RGB 编号与排查</h2><p>灯效页的 1–15 编号对应实际数据串接顺序，点击编号可定位 PCB 位号并查看前后灯珠，环形预览也有相同编号。点击编号只定位，不单独点灯。</p><p><code>1 U17 → 2 U18 → 3 U19 → 4 UA12 → 5 UA13 → 6 UA14 → 7 UA24 → 8 UA25 → 9 UB35 → 10 UB34 → 11 UB33 → 12 UB32 → 13 UA42 → 14 UA43 → 15 UA44</code></p><p>定位图为存档 PCB 顶视投影；灯焊在底面，从背面看左右镜像。若整段后续灯不亮，检查首个异常位置及前一颗的供电、焊点和数据连接。</p></main></html>

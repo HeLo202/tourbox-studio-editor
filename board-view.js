@@ -1,17 +1,18 @@
 import {PCB_LAYOUT} from './pcb-data.js';
 
 // ref identifies a physical component; action selects the existing profile slot.
-// Console labels are provisional, but the ref and electrical matrix are fixed.
+// Four main-board roles were confirmed on the assembled PCB on 2026-12-03.
+// The ref and electrical matrix also identify existing web-profile slots.
 export const PHYSICAL_CONTROLS = [
   {ref:'main.UA12',label:'新增键 1',matrix:'R1C3',shape:'key',action:0},
   {ref:'main.UA13',label:'Top',matrix:'R1C4',shape:'key'},
   {ref:'main.UA14',label:'新增键 2',matrix:'R1C5',shape:'key',action:1},
-  {ref:'main.UA24',label:'Tall',matrix:'R2C4',shape:'key'},
-  {ref:'main.UA25',label:'Short',matrix:'R2C5',shape:'key'},
+  {ref:'main.UA24',label:'C1',matrix:'R2C4',shape:'key'},
+  {ref:'main.UA25',label:'C2',matrix:'R2C5',shape:'key'},
   {ref:'main.UB32',label:'Tour',matrix:'R3C1',shape:'key'},
   {ref:'main.UB33',label:'上',matrix:'R3C3',shape:'key'},
-  {ref:'main.UB34',label:'C1',matrix:'R3C4',shape:'key'},
-  {ref:'main.UB35',label:'C2',matrix:'R3C5',shape:'key'},
+  {ref:'main.UB34',label:'Tall',matrix:'R3C4',shape:'key'},
+  {ref:'main.UB35',label:'Short',matrix:'R3C5',shape:'key'},
   {ref:'main.UA42',label:'左',matrix:'R4C3',shape:'key'},
   {ref:'main.UA43',label:'下',matrix:'R4C4',shape:'key'},
   {ref:'main.UA44',label:'右',matrix:'R4C5',shape:'key'},
@@ -56,7 +57,8 @@ export function boardMarkup(layout=PCB_LAYOUT,options={}) {
     const labelClass=control.shape==='side'?'pcb-label pcb-label-small':'pcb-label';
     const labelY=control.shape==='side'?-0.45:-0.65;
     const refY=control.shape==='side'?2.0:2.65;
-    return `<g class="pcb-control ${editable?'editable':'console'} ${control.shape}" role="button" tabindex="0" aria-label="${spoken}" aria-pressed="false" data-physical="${control.ref}" transform="translate(${x} ${y})"><title>${spoken}</title>${shape}<text class="${labelClass}" y="${labelY}">${label}</text><text class="pcb-ref" y="${refY}">${ref}</text></g>`;
+    const marker=['dial','roller'].includes(control.shape)?`<g class="pcb-rotor" data-rotor="${control.ref}"><path d="M 0 -6.7 L 1.2 -4.6 L -1.2 -4.6 Z"/></g>`:'';
+    return `<g class="pcb-control ${editable?'editable':'console'} ${control.shape}" role="button" tabindex="0" aria-label="${spoken}" aria-pressed="false" data-physical="${control.ref}" transform="translate(${x} ${y})"><title>${spoken}</title>${shape}${marker}<text class="${labelClass}" y="${labelY}">${label}</text><text class="pcb-ref" y="${refY}">${ref}</text></g>`;
   }).join('');
   return `<polygon class="pcb-outline pcb-sub" points="${polygon}"/>
     <rect class="pcb-outline pcb-main" x="${main.x}" y="${main.y}" width="${main.width}" height="${main.height}" rx="${main.radius}"/>
