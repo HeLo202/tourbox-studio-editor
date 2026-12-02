@@ -34,13 +34,13 @@ function shortRef(ref) {
   return `${board==='main'?'主':'副'} ${name}`;
 }
 
-export function boardMarkup(layout=PCB_LAYOUT) {
+export function boardMarkup(layout=PCB_LAYOUT,options={}) {
   const main=layout.main;
   const polygon=layout.subOutline.map(([x,y])=>`${x},${y}`).join(' ');
   const bridges=layout.junction.y.map(y=>`<rect x="${layout.junction.x-0.7}" y="${y-0.22}" width="1.4" height="0.44" rx="0.18"/>`).join('');
   const controls=PHYSICAL_CONTROLS.map(control=>{
     const {x,y}=layout.controls[control.ref];
-    const editable=control.action!==undefined;
+    const editable=options.all || control.action!==undefined;
     const ref=shortRef(control.ref);
     const spoken=`${ref}，${control.label}${control.matrix?'，'+control.matrix:''}${editable?'，可配置':'，由 TourBox Console 配置，名称待核对'}`;
     const label=editable?(control.display||control.label):`${control.display||control.label}？`;

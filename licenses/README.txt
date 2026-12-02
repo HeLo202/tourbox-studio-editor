@@ -9,3 +9,7 @@ GNU Arm Embedded Toolchain and bundled runtime libraries:
 
 These notices cover third-party components and do not grant a license to
 unlisted project-specific code or hardware designs.
+
+S140 6.1.1 API headers: Nordic-S140-API.txt. The downloadable application uses
+the SoftDevice already installed on the target Nordic chip. It does not
+include or update the SoftDevice binary.

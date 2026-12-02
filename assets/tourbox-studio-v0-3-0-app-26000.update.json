@@ -1,0 +1,23 @@
+{
+  "format": "tourbox-studio-update",
+  "schema": 2,
+  "hardware_id": 1,
+  "mcu": "nRF52840",
+  "board_id": "nRF52840-nicenano",
+  "bootloader": "0.6.0",
+  "softdevice": "S140 version 6.1.1",
+  "uf2_family": 2913282112,
+  "app_start": 155648,
+  "app_limit": 708608,
+  "image_size": 25392,
+  "profile_offset": 24220,
+  "profile_size": 40,
+  "version": "0.3.0",
+  "version_number": 196608,
+  "auto_start": true,
+  "build_id": "4a4d36d2a6d0945df50461424e3a0919",
+  "code_sha256": "8c796ebb5d3a20bdad657fc014055c4466201f1730e350458980445fa4fc1816",
+  "web_profile_offset": 24828,
+  "web_profile_size": 96,
+  "uf2_sha256": "d20c4396ae713ab7acb109dd186986351e9434770a6676f859728e749a68daf4"
+}

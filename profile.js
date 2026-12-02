@@ -18,6 +18,8 @@ export const KEYS = [
   [45,'-'],[46,'='],[47,'['],[48,']'],[49,'\\'],[51,';'],[52,"'"],[53,'`'],[54,','],[55,'.'],[56,'/'],
   ...Array.from({length:12},(_,i)=>[58+i,`F${i+1}`]),
   [70,'Print Screen'],[71,'Scroll Lock'],[72,'Pause'],[73,'Insert'],[74,'Home'],[75,'Page Up'],[76,'Delete'],[77,'End'],[78,'Page Down'],[79,'右方向键'],[80,'左方向键'],[81,'下方向键'],[82,'上方向键'],
+  [50,'非美式 #'],[57,'Caps Lock'],[83,'Num Lock'],[84,'小键盘 /'],[85,'小键盘 *'],[86,'小键盘 -'],[87,'小键盘 +'],[88,'小键盘 Enter'],
+  ...Array.from({length:9},(_,i)=>[89+i,`小键盘 ${i+1}`]),[98,'小键盘 0'],[99,'小键盘 .'],[100,'非美式 \\'],[101,'菜单'],[102,'电源'],[103,'小键盘 ='],
   ...Array.from({length:12},(_,i)=>[104+i,`F${i+13}`])
 ];
 const MAGIC = new TextEncoder().encode('TBPRF001');
@@ -29,7 +31,7 @@ export function newProfile(name='默认预设') {
 }
 export function validateProfile(p) {
   if (!p || p.format!=='tourbox-studio-profile' || p.version!==1 || typeof p.name!=='string' || !p.name.trim() || p.name.length>40 || !Array.isArray(p.actions) || p.actions.length!==10) throw Error('预设格式或名称无效');
-  for (const a of p.actions) if (!a || !isInt(a.mod,0,15) || !isInt(a.key,0,115) || (a.key>0 && a.key<4) || !KEYS.some(([key])=>key===a.key)) throw Error('包含不支持的快捷键');
+  for (const a of p.actions) if (!a || !isInt(a.mod,0,255) || !isInt(a.key,0,115) || (a.key>0 && a.key<4) || !KEYS.some(([key])=>key===a.key)) throw Error('包含不支持的快捷键');
   const c=p.calibration;
   if (!c || !isInt(c.centerX,300,3795) || !isInt(c.centerY,300,3795) || !isInt(c.threshold,200,1800) || !isInt(c.hysteresis,0,Math.floor(c.threshold/2))) throw Error('摇杆校准参数超出范围');
   return {format:'tourbox-studio-profile',version:1,name:p.name.trim(),actions:p.actions.map(a=>({mod:a.mod,key:a.key})),calibration:{centerX:c.centerX,centerY:c.centerY,threshold:c.threshold,hysteresis:c.hysteresis}};
@@ -56,7 +58,7 @@ export function patchUf2(source,profile) {
   const out=source.slice(), dv=new DataView(out.buffer), count=out.length/512, image=new Uint8Array(count*256);
   for (let i=0;i<count;i++) {
     const b=i*512, addr=dv.getUint32(b+12,true), len=dv.getUint32(b+16,true);
-    if(dv.getUint32(b,true)!==0x0a324655||dv.getUint32(b+4,true)!==0x9e5d5157||dv.getUint32(b+508,true)!==0x0ab16f30||dv.getUint32(b+8,true)!==0x2000||dv.getUint32(b+28,true)!==0xada52840||len!==256||dv.getUint32(b+20,true)!==i||dv.getUint32(b+24,true)!==count||addr!==0x26000+i*256||addr+len>0xed000) throw Error('UF2 地址、机型或数据块不符合目标固件');
+    if(dv.getUint32(b,true)!==0x0a324655||dv.getUint32(b+4,true)!==0x9e5d5157||dv.getUint32(b+508,true)!==0x0ab16f30||dv.getUint32(b+8,true)!==0x2000||dv.getUint32(b+28,true)!==0xada52840||len!==256||dv.getUint32(b+20,true)!==i||dv.getUint32(b+24,true)!==count||addr!==0x26000+i*256||addr+len>0xad000) throw Error('UF2 地址、机型或数据块不符合目标固件');
     image.set(out.subarray(b+32,b+288),i*256);
   }
   const matches=[];
