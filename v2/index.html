@@ -1,0 +1,1839 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>TourBox Studio · 控制台 V2</title><style id="console-style">
+    :root {
+      /* Surface & Canvas */
+      --bg-canvas: #0b0d11;
+      --bg-surface: #12151c;
+      --bg-elevated: #181c25;
+      --bg-interactive: #1f2430;
+      --bg-hover: #262c3a;
+      --bg-inset: #090b0e;
+
+      /* Borders */
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-default: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      /* Text */
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Brand & Semantic Accents */
+      --accent: #ff6b2c;
+      --accent-hover: #ff7e47;
+      --accent-soft: rgba(255, 107, 44, 0.14);
+      --accent-glow: rgba(255, 107, 44, 0.35);
+
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+
+      /* Typography */
+      --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+
+      /* Radii & Shadows */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    code, .mono { font-family: var(--font-mono); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+    /* ================= TOPBAR ================= */
+    .topbar {
+      height: 56px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #232834 0%, #14171f 100%);
+      border: 1px solid var(--border-default);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: var(--bg-interactive);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .badge.accent { background: var(--accent-soft); border-color: rgba(255,107,44,0.3); color: #ff9a6c; }
+    .badge.emerald { background: var(--emerald-soft); border-color: rgba(16,185,129,0.3); color: #34d399; }
+    .badge.cyan { background: var(--cyan-soft); border-color: rgba(34,211,238,0.3); color: #67e8f9; }
+    .badge.amber { background: var(--amber-soft); border-color: rgba(245,158,11,0.3); color: #fbbf24; }
+
+    /* Center Workspace Tabs */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      background: var(--bg-inset);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+    }
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .nav-tab.active {
+      background: var(--bg-interactive);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .nav-tab .tab-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .nav-tab.active .tab-num { color: var(--accent); }
+
+    /* Right Top Actions */
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .conn-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 12px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      font-size: 12px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .status-dot.connected {
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+    .status-dot.disconnected { background: var(--amber); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-sm { height: 26px; padding: 0 10px; font-size: 11.5px; border-radius: 6px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(255, 107, 44, 0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-0.5px); }
+    .btn-secondary {
+      background: var(--bg-interactive);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn-ghost { color: var(--text-secondary); }
+    .btn-ghost:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+    .btn-cyan {
+      background: rgba(34, 211, 238, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #67e8f9;
+    }
+    .btn-cyan:hover { background: rgba(34, 211, 238, 0.24); }
+
+    /* ================= 3-PANE STUDIO SHELL ================= */
+    .studio-shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr) 328px;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px;
+      gap: 18px;
+    }
+
+    .side-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .device-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .device-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+    }
+    .device-card-row span:first-child { color: var(--text-muted); }
+    .device-card-title { font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
+
+    .preset-list { display: flex; flex-direction: column; gap: 4px; }
+    .preset-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      text-align: left;
+      transition: all 0.12s ease;
+    }
+    .preset-item:hover { background: var(--bg-elevated); }
+    .preset-item.active {
+      background: var(--bg-interactive);
+      border-color: var(--border-default);
+    }
+    .preset-item-name { font-weight: 500; font-size: 12.5px; display: block; }
+    .preset-item-meta { font-size: 10.5px; color: var(--text-muted); }
+    .preset-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+
+    .persistence-card {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tier-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .tier-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ================= MAIN WORKSPACE ================= */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 20px 24px;
+      gap: 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 107, 44, 0.04), transparent 55%),
+        var(--bg-canvas);
+    }
+
+    /* Connection / Notice Banner */
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .banner.guide {
+      border-color: rgba(255, 107, 44, 0.25);
+      background: linear-gradient(90deg, rgba(255, 107, 44, 0.08), rgba(18, 21, 28, 0.9));
+    }
+    .banner-steps {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 11.5px;
+    }
+
+    /* Card Generic */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 14px; font-weight: 600; margin: 0; }
+    .card-sub { font-size: 12px; color: var(--text-secondary); margin: 2px 0 0; }
+
+    /* Mode Switcher (MODE-01..05) */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mode-option {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mode-option:hover { border-color: var(--border-default); }
+    .mode-option.active {
+      background: linear-gradient(180deg, rgba(255,107,44,0.12) 0%, rgba(24,28,37,1) 100%);
+      border-color: rgba(255, 107, 44, 0.55);
+    }
+    .mode-option-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .mode-option p { margin: 0; font-size: 11.5px; color: var(--text-secondary); }
+
+    /* ================= PCB INTERACTIVE BOARD ================= */
+    .board-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .board-viewport {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.025) 0%, transparent 70%),
+        var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: auto;
+    }
+    .pcb-svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    /* PCB SVG Styling */
+    .pcb-plate {
+      fill: #151922;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 0.65;
+    }
+    .pcb-plate-sub {
+      fill: #131720;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 0.65;
+    }
+    .pcb-bridge { fill: #2b3242; }
+    .pcb-board-tag {
+      fill: rgba(255,255,255,0.22);
+      font-size: 3.2px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+    }
+
+    .ctrl-node { cursor: pointer; transition: transform 0.12s ease; }
+    .ctrl-body {
+      fill: #202634;
+      stroke: rgba(255, 255, 255, 0.22);
+      stroke-width: 0.55;
+      transition: all 0.15s ease;
+    }
+    .ctrl-inner {
+      fill: #151923;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: 0.4;
+    }
+    .ctrl-node.is-console .ctrl-body {
+      fill: #1b202b;
+      stroke: rgba(148, 163, 184, 0.28);
+    }
+    .ctrl-node:hover .ctrl-body {
+      fill: #283042;
+      stroke: rgba(255, 255, 255, 0.55);
+    }
+    .ctrl-node.selected .ctrl-body {
+      fill: rgba(255, 107, 44, 0.22);
+      stroke: var(--accent);
+      stroke-width: 0.9;
+      filter: drop-shadow(0 0 3px rgba(255, 107, 44, 0.45));
+    }
+    .ctrl-node.test-active .ctrl-body {
+      fill: rgba(34, 211, 238, 0.28);
+      stroke: var(--cyan);
+      stroke-width: 0.95;
+      filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.6));
+    }
+    .ctrl-label {
+      fill: #f1f5f9;
+      font-size: 2.9px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .ctrl-label-sm { font-size: 2.2px; }
+    .ctrl-ref {
+      fill: #64748b;
+      font-family: var(--font-mono);
+      font-size: 1.9px;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .ctrl-node.selected .ctrl-ref { fill: #ff9a6c; }
+    .ctrl-keybind {
+      fill: #94a3b8;
+      font-family: var(--font-mono);
+      font-size: 1.75px;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .ctrl-rotor {
+      fill: var(--accent);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .ctrl-count-badge { display: none; }
+    .test-mode .ctrl-count-badge { display: block; }
+
+    /* Joystick 4-way strip */
+    .joystick-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+    .dir-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dir-pill {
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: var(--bg-interactive);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+    .dir-pill:hover { border-color: var(--border-strong); }
+    .dir-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffb292;
+    }
+
+    /* ================= TEST PANEL ================= */
+    .test-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .test-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .metric-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+    .metric-label { font-size: 11px; color: var(--text-muted); display: block; }
+    .metric-val { font-family: var(--font-mono); font-size: 15px; font-weight: 600; margin-top: 2px; display: block; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+    }
+
+    .encoder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .encoder-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kbd-pad {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      border: 1px dashed var(--border-default);
+      text-align: center;
+      color: var(--text-secondary);
+      cursor: text;
+      transition: all 0.15s ease;
+    }
+    .kbd-pad:focus {
+      outline: none;
+      border-color: var(--cyan);
+      color: var(--text-primary);
+      background: rgba(34, 211, 238, 0.04);
+    }
+
+    /* ================= RGB PANEL ================= */
+    .rgb-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    .led-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .led-pill {
+      padding: 6px 4px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: all 0.12s ease;
+    }
+    .led-pill:hover { border-color: var(--border-strong); }
+    .led-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .led-pill-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+    .led-pill-ref { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-muted); }
+
+    .led-chain-info {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .rgb-preview-stage {
+      height: 124px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rgb-dots-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1;
+    }
+    .rgb-dot-sim {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      transition: all 0.3s ease;
+    }
+
+    .effect-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .effect-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .effect-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffb292;
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .control-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Action Strip */
+    .action-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+    }
+
+    /* ================= RIGHT INSPECTOR ================= */
+    .inspector {
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .inspector-header {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .inspector-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .slot-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .keycap-preview {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-default);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text-primary);
+      box-shadow: inset 0 -2px 0 rgba(255,255,255,0.06);
+    }
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .mod-btn {
+      padding: 6px 4px;
+      border-radius: 6px;
+      background: var(--bg-interactive);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+    .mod-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffb292;
+    }
+    .select-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-default);
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+    .select-input:focus { outline: none; border-color: var(--accent); }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-foot {
+      padding: 12px 20px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .device-pick-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      width: 100%;
+    }
+    .device-pick-item.active { border-color: var(--emerald); background: rgba(16,185,129,0.08); }
+
+    [hidden] { display: none !important; }
+
+    /* Responsive fallback */
+    @media (max-width: 1120px) {
+      .studio-shell { grid-template-columns: 230px minmax(0, 1fr) 290px; }
+      .rgb-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .studio-shell { grid-template-columns: 1fr; overflow: visible; }
+      .sidebar, .inspector { border: none; border-bottom: 1px solid var(--border-subtle); }
+    }
+/* This layer extends the exact styles extracted from the approved prototype. */
+.hud-press{display:block;font-size:.75em;color:var(--text-muted);margin-top:.5em;overflow-wrap:anywhere}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none!important}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}h3,p{margin-top:0}p:last-child{margin-bottom:0}.full{width:100%}.small{font-size:11.5px;line-height:1.75}.muted{color:var(--text-secondary)}.amber-text{color:var(--amber)}.field-label{font-size:11px;color:var(--text-secondary);display:flex;flex-direction:column;gap:7px;margin-top:12px}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plain-toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary)}input[type=checkbox]{accent-color:var(--accent)}.view-stack{display:flex;flex-direction:column;gap:16px}.workspace{min-width:0;min-height:0}.sidebar,.inspector{min-width:0;min-height:0}.topbar{gap:10px}.top-actions{gap:7px}.brand-sub{font-size:10px}.nav-tab{padding:6px 11px}.device-card-row{gap:8px;align-items:flex-start}.device-card-row code{font-size:10px;text-align:right;overflow-wrap:anywhere}.device-card-title{font-size:12px}.device-card-title .muted{font-size:10px}.preset-item-name{max-width:180px;overflow:hidden;text-overflow:ellipsis}.preset-actions{display:flex;gap:6px;margin:10px 0 6px}.hud-entry{border-top:1px solid var(--border-subtle);padding-top:16px}.hud-entry>.small{display:block;margin:9px 0}.persistence-card{margin-top:auto}.feedback{font-size:12px;line-height:1.7;color:var(--text-secondary);padding:10px 13px;border-left:2px solid var(--border-default);background:var(--bg-surface);border-radius:4px}.feedback.error{border-color:var(--rose);color:#fda4af}.feedback.success{border-color:var(--emerald);color:#6ee7b7}.action-strip{position:sticky;bottom:-18px;z-index:3;margin-top:auto;padding:12px 15px;box-shadow:0 -8px 16px #0b0d1133}.action-buttons{display:flex;gap:8px;flex-wrap:wrap}.action-strip p{margin:3px 0 0}.board-legends{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.board-viewport{padding:12px;min-height:260px;flex-shrink:0}.board-card{padding:16px;gap:12px}.pcb-svg{min-width:280px;max-height:460px;flex-shrink:0}.pcb-board-tag{font-size:2.4px}.ctrl-node .ctrl-name-under{font-size:2.6px;fill:var(--text-primary)}.ctrl-node .ctrl-detail-under{font-size:1.8px;fill:var(--text-muted)}.ctrl-dial-tick{stroke:var(--text-secondary);stroke-width:.45}.ctrl-wheel-rib{stroke:var(--text-secondary);stroke-width:.5}.ctrl-wheel-arrow{fill:var(--text-muted);font-size:3px}.ctrl-axis{fill:var(--text-secondary)}.ctrl-pointer{fill:var(--accent)}.test-mode .ctrl-pointer{fill:var(--cyan)}.ctrl-node.tested .ctrl-body{stroke:#22d3ee88}.ctrl-node.test-active .ctrl-body{stroke:var(--cyan);fill:var(--cyan-soft)}.ctrl-node.selected .ctrl-label{fill:#ffb292}.ctrl-node.test-active .ctrl-label{fill:#a5f3fc}.ctrl-count{fill:var(--cyan);font:2px var(--font-mono);text-anchor:end}.rotary-legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--border-subtle);padding-top:9px}.rotary-legend button{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 12px;border-radius:7px;background:var(--bg-elevated);border:1px solid var(--border-subtle)}.rotary-legend button.active{border-color:var(--accent);color:var(--accent)}.rotary-legend svg,.mini-glyph{width:26px;height:26px;flex:none}.joystick-strip small{display:block;margin-top:3px}.dir-pill{padding:5px 8px}.dir-pill.active{color:var(--accent);border-color:var(--accent)}.dir-pill.test-active{color:var(--cyan);border-color:var(--cyan)}.dir-pill code{display:block;max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9px;color:var(--text-muted)}.test-metrics{margin-top:14px}.metric-val{font-size:15px;line-height:1.7;word-break:break-word}.joystick-warning{margin-top:12px;cursor:pointer}.joystick-warning strong{font-size:12px;color:var(--amber)}.joystick-warning small{display:block;font-size:11px;color:var(--text-secondary);margin-top:4px}.joystick-warning input{width:18px;height:18px;flex:none;accent-color:var(--amber)}.encoder-card{gap:10px;padding:10px}.encoder-card svg{width:42px;height:42px;flex:none}.encoder-card>div{min-width:0}.encoder-card strong{font-size:12px;display:block}.encoder-card code{font-size:11px;color:var(--cyan)}.encoder-card small{font-size:10px;color:var(--text-muted);display:block}.input-counts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.count-item{background:var(--bg-elevated);border:1px solid var(--border-subtle);padding:5px;border-radius:5px;font:10px var(--font-mono);color:var(--text-muted)}.count-item b{float:right;color:var(--text-secondary)}.count-item.seen b{color:var(--cyan)}.counts-details{margin-top:12px;font-size:11px;color:var(--text-secondary)}.kbd-pad{margin-top:12px}.kbd-pad p{margin:6px 0;font-size:11px}.kbd-pad:focus{border-color:var(--cyan)}.kbd-pad code{color:var(--cyan)}.rgb-settings{display:flex;flex-direction:column;gap:10px}.rgb-settings .field-label{margin:0}.rgb-settings input[type=color]{height:36px;width:100%;background:transparent;border:0}.rgb-preview-stage{min-height:125px}.rgb-dots-row{gap:7px;flex-wrap:wrap;justify-content:center}.rgb-dot-sim{display:inline-flex;align-items:center;justify-content:center;font:8px var(--font-mono);color:#fff;width:18px;height:18px}.led-pill-grid{margin-top:12px}.led-node{cursor:pointer}.led-chain-info{overflow-wrap:anywhere}.slot-tabs{display:flex;flex-wrap:wrap;gap:6px}.slot-tabs button{padding:6px 8px;border-radius:6px;border:1px solid var(--border-subtle);background:var(--bg-interactive);font-size:11px;color:var(--text-secondary)}.slot-tabs button.active{border-color:var(--accent);color:var(--accent)}.slot-notice{padding:10px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-elevated);font-size:11px;color:var(--text-secondary);line-height:1.8}.role-check{margin-top:auto}.rotary-heading{display:flex;align-items:center;gap:12px}.rotary-heading svg{width:52px;height:52px;flex:none}.rotary-heading h2{font-size:20px;margin:0}.rotary-heading p{margin:4px 0 0;font-size:11px;color:var(--text-secondary)}.rotary-action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.rotary-action-buttons button{border:1px solid var(--border-default);border-radius:7px;background:var(--bg-inset);padding:10px 5px;font-size:11px}.rotary-action-buttons button.active{border-color:var(--accent);color:var(--accent)}.rotary-action-buttons code{display:block;margin-top:5px;font-size:10px;color:var(--text-secondary);overflow-wrap:anywhere}.calibration-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calibration-grid input{width:100%}.log-list{display:grid;gap:7px}.log-item{font-size:11px;color:var(--text-secondary);padding-bottom:7px;border-bottom:1px solid var(--border-subtle)}.log-item code{font-size:9px;color:var(--text-muted);display:block}.inspector-title{gap:12px}.inspector .badge{white-space:nowrap}.inspector .select-input{font-family:var(--font-mono)}dialog{padding:0;color:var(--text-primary);background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-xl);width:min(570px,calc(100vw - 32px));max-height:90vh;box-shadow:var(--shadow-modal)}dialog::backdrop{background:#05070ab8;backdrop-filter:blur(5px)}dialog h3{margin:4px 0 0;font-size:17px}dialog .modal-body{max-height:68vh;overflow-y:auto}.modal-foot{align-items:center}.command{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg-inset);border:1px solid var(--border-subtle);padding:12px;border-radius:8px;color:var(--cyan);font:11px/1.8 var(--font-mono)}.device-pick-item{margin-top:8px}.device-pick-item small{display:block;color:var(--text-secondary);margin-top:4px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:#202632;border:1px solid var(--border-strong);box-shadow:var(--shadow-card);color:var(--text-primary);padding:12px 18px;border-radius:10px;font-size:12px;line-height:1.7;max-width:min(90vw,660px);z-index:100;transition:.15s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.hud-dialog{width:min(910px,calc(100vw - 32px))}.hud-dialog-grid{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:0}.hud-canvas{background:var(--bg-inset);padding:20px;max-height:67vh;overflow:auto;background-image:radial-gradient(#ffffff11 1px,transparent 1px);background-size:16px 16px}.hud-canvas>p{text-align:center;margin:15px 0 0}.hud-options{border-left:1px solid var(--border-subtle);padding:16px;display:flex;flex-direction:column;gap:14px;max-height:67vh;overflow:auto}.hud-options .field-label{margin:0}.hud-options input[type=range]{margin:4px 0}.hud-options output{font-family:var(--font-mono);float:right}.hud-options p{margin:0}.hud-options .plain-toggle{font-size:11px}.hud-collection{display:flex;align-items:flex-start;justify-content:center;flex-wrap:wrap;gap:12px;--hud-size:1;--hud-opacity:.94}.hud-widget{font-size:calc(12px * var(--hud-size));width:calc(270px * var(--hud-size));max-width:100%;background:rgb(18 21 28/var(--hud-opacity));border:1px solid var(--border-default);border-radius:12px;box-shadow:0 10px 28px #0003;color:var(--text-primary);padding:1em}.hud-widget.dpad-widget{width:calc(248px * var(--hud-size))}.hud-widget-head{display:flex;justify-content:space-between;gap:6px;font-size:.8em;color:var(--text-secondary);padding-bottom:.8em;border-bottom:1px solid var(--border-subtle)}.hud-widget-head .badge{font-size:.8em}.hud-profile-name{font-size:1em;font-weight:550;margin:.8em 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hud-row{display:grid;grid-template-columns:2.2em 3.6em minmax(0,1fr);gap:.5em;align-items:center;width:100%;text-align:left;color:var(--text-secondary);padding:.65em .4em;border:1px solid transparent;border-radius:7px;font-size:1em}.hud-row svg{width:2em;height:2em}.hud-row strong{display:block;color:var(--text-primary);font-size:.95em;font-weight:500;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.hud-row small{display:block;font:.74em var(--font-mono);margin-top:.3em;overflow-wrap:anywhere}.hud-row:hover,.hud-key:hover{background:var(--bg-interactive)}.hud-row.pulse,.hud-key.pulse{background:var(--accent-soft);border-color:var(--accent)}.hud-row.live,.hud-key.live{background:var(--cyan-soft);border-color:var(--cyan)}.hud-cross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,4.5em);gap:.3em}.hud-key{border:1px solid var(--border-subtle);border-radius:7px;font-size:.9em;color:var(--text-primary);min-width:0;padding:.3em;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.2em;background:var(--bg-elevated)}.hud-key strong{font-size:.9em;font-weight:500;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all}.hud-key small{font:.7em var(--font-mono);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--text-secondary)}.hud-cross-center{grid-area:2/2;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--text-muted);font-size:.8em}.hud-cross-center span{font-size:.8em;margin-top:.3em}.hud-foot{padding-top:.8em;margin-top:.8em;border-top:1px solid var(--border-subtle);font-size:.74em;line-height:1.6;color:var(--text-muted)}.hud-only{height:auto;min-height:100vh;display:block;overflow:auto;background:var(--bg-canvas)}.hud-only .hud-collection{padding:10px}.hud-only .hud-widget{background:var(--bg-surface)}.pip-toolbar{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;color:var(--text-secondary);font-size:10px}.pip-toolbar button{color:inherit;font-size:11px}.pip-note{padding:0 12px 10px;color:var(--text-muted);font-size:10px}
+@media(min-width:900px){.studio-shell{grid-template-columns:264px minmax(0,1fr) 328px}.workspace{padding:18px}.action-strip{flex-wrap:wrap}.action-buttons{margin-left:auto}.mode-grid{gap:8px}.mode-option{padding:10px}.mode-option-head{flex-wrap:wrap;gap:5px}.mode-option p{font-size:11px}.board-card .card-head{align-items:start}.encoder-grid{grid-template-columns:1fr}.encoder-card{justify-content:flex-start}}
+@media(min-width:1500px){.encoder-grid{grid-template-columns:repeat(3,1fr)}.action-strip{flex-wrap:nowrap}.rgb-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(max-width:1190px){.brand-sub{display:none}.brand-title>.badge{display:none}.topbar{padding:0 12px}.nav-tab{padding:6px 8px}.top-actions{gap:4px}.conn-pill{padding:4px 7px}.conn-pill>span.mono{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.studio-shell{grid-template-columns:230px minmax(0,1fr) 290px}}
+@media(max-width:899px){html,body{height:auto;min-height:100%}body{overflow:auto}.topbar{height:auto;min-height:56px;flex-wrap:wrap;padding:12px;position:sticky;top:0}.nav-tabs{order:3;width:100%;justify-content:center}.nav-tab{flex:1;justify-content:center}.top-actions{margin-left:auto}.studio-shell{display:flex;flex-direction:column;overflow:visible;flex:none}.workspace{overflow:visible;order:1;padding:14px}.inspector{order:2;overflow:visible}.sidebar{order:3;overflow:visible;display:grid;grid-template-columns:1fr 1fr}.sidebar>section{min-width:0}.action-strip{bottom:0;flex-wrap:wrap}.action-buttons{width:100%}.action-buttons .btn{flex:1}.hud-dialog-grid{grid-template-columns:1fr}.hud-options{border-left:0;border-top:1px solid var(--border-subtle);display:grid;grid-template-columns:1fr 1fr;max-height:none}.hud-canvas{max-height:45vh}.hud-dialog{max-height:90vh;overflow:auto}.modal-foot{flex-wrap:wrap}.hud-options>p{grid-column:1/-1}.board-viewport{padding:8px}.board-card{padding:14px}.input-counts{grid-template-columns:repeat(4,1fr)}.brand-title{font-size:12px}.top-actions .btn{font-size:11px;padding:0 8px}.conn-pill>span.mono{display:none}.encoder-grid{grid-template-columns:1fr}.mode-option-head{flex-wrap:wrap;gap:6px}.banner{flex-wrap:wrap}.card-head{flex-wrap:wrap}}
+@media(max-width:520px){.sidebar{display:flex}.mode-grid,.two-fields{grid-template-columns:1fr}.mode-option p{font-size:11px}.test-metrics,.test-bar{grid-template-columns:1fr}.test-bar{gap:12px}.board-legends{justify-content:flex-start}.card,.board-card{padding:12px}.board-viewport{overflow:auto;justify-content:flex-start}.pcb-svg{min-width:280px}.rgb-grid{grid-template-columns:1fr}.rotary-legend button{padding:6px 9px}.rotary-legend svg{width:23px;height:23px}.action-strip .btn{font-size:11px;padding:0 10px}.hud-options{grid-template-columns:1fr}.hud-widget{font-size:calc(12px * min(var(--hud-size),1.1))}.device-card-row code{font-size:10px}.inspector{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">T</div><div class="brand-text"><span class="brand-title">TourBox Studio <span class="badge accent">V2 预览</span></span><span class="brand-sub">设备控制台 · 设计规范 1.1</span></div></div>
+  <nav class="nav-tabs" aria-label="控制台工作区"><button class="nav-tab active" data-tab="keys" aria-current="page"><span class="tab-num">01</span>按键配置</button><button class="nav-tab" data-tab="test"><span class="tab-num">02</span>实体测试</button><button class="nav-tab" data-tab="rgb"><span class="tab-num">03</span>RGB 灯效</button></nav>
+  <div class="top-actions"><button class="btn btn-secondary btn-sm" id="open-hud">HUD</button><button class="btn btn-ghost btn-sm" id="open-update">升级与恢复</button><div class="conn-pill"><span class="status-dot disconnected" id="top-status-dot"></span><span id="top-status-text" class="mono">未连接</span><button class="btn btn-secondary btn-sm" id="open-connect">连接 USB</button></div></div>
+</header>
+<main class="studio-shell">
+  <aside class="sidebar">
+    <section><div class="side-section-head"><span class="eyebrow">USB 设备身份</span><span class="badge amber" id="side-conn-badge">未连接</span></div><div class="device-card"><div class="device-card-title"><span id="device-name">TourBox Studio</span><span class="mono muted">nRF52840</span></div><div class="device-card-row"><span>唯一编号</span><code id="device-id">连接后读取</code></div><div class="device-card-row"><span>运行固件</span><code id="device-version">—</code></div><div class="device-card-row"><span>目标 Bootloader</span><code>0.6.0 · 项目配置</code></div><div class="device-card-row"><span>配置接口</span><code>Preset Configuration</code></div><button class="btn btn-ghost btn-sm" id="disconnect" hidden>断开设备</button></div></section>
+    <section><div class="side-section-head"><span class="eyebrow">本地预设</span><button class="btn btn-ghost btn-sm" id="new-profile">＋ 新建</button></div><div id="preset-list" class="preset-list"></div><div class="preset-actions"><button class="btn btn-secondary btn-sm" id="import-profile">导入 JSON</button><button class="btn btn-secondary btn-sm" id="export-profile">导出 JSON</button></div><input type="file" id="import-file" accept="application/json,.json" hidden><button class="btn btn-secondary btn-sm full" id="read-device" disabled>从设备读取为新预设</button><label class="field-label" for="profile-name">预设名称</label><input class="select-input" id="profile-name" maxlength="40"><p class="small muted" id="local-save">当前浏览器 · 待应用到设备</p></section>
+    <section class="hud-entry"><div class="side-section-head"><span class="eyebrow">屏幕提示</span><span class="badge">HUD</span></div><p class="small muted">通用列表与十字键，在操作时提示当前功能。</p><button class="btn btn-secondary full" id="hud-settings">设置与预览 HUD</button><span class="small muted" id="hud-sidebar-state">使用本地编辑预览</span></section>
+    <section class="persistence-card"><span class="eyebrow">保存在哪里</span><div class="tier-row"><span class="tier-dot" style="background:var(--cyan)"></span><span><strong>浏览器</strong> · 编辑与 JSON 备份，不自动写设备。</span></div><div class="tier-row"><span class="tier-dot" style="background:var(--accent)"></span><span><strong>设备内存</strong> · 应用并回读后生效，断电不保留。</span></div><div class="tier-row"><span class="tier-dot" style="background:var(--emerald)"></span><span><strong>永久保存</strong> · 下载固件包，通过电脑更新脚本采用包内预设。</span></div></section>
+  </aside>
+  <section class="workspace" id="workspace">
+    <div class="banner guide" id="connection-guide"><div class="banner-steps"><strong>连接引导</strong><span class="step-chip">① 插入 USB 数据线</span><span class="step-chip">② 选择 <code>Preset Configuration</code></span><span class="step-chip">③ 测试与 RGB 无需切换模式</span></div><button class="btn btn-primary btn-sm" id="guide-connect">连接 USB</button></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite">正在编辑本地预设。可以先查看布局与 HUD，再连接设备。</div>
+    <div class="view-stack" id="view-keys"><div class="card"><div class="card-head"><div><h2 class="card-title">工作模式</h2><p class="card-sub">选择此预设应用后的输出方式。</p></div><span class="badge" id="mode-status">本地编辑</span></div><div class="mode-grid"><button class="mode-option" data-mode="0"><div class="mode-option-head"><span>Console 兼容模式</span><span class="badge">官方软件</span></div><p>原版按键与三种旋转控件由官方 Console 管理；新增键和摇杆由网页配置。</p></button><button class="mode-option" data-mode="1"><div class="mode-option-head"><span>网页全改键模式</span><span class="badge accent">USB HID</span></div><p>全部 30 个动作使用网页配置。应用到设备后生效。</p></button></div></div></div>
+    <div class="view-stack" id="view-test" hidden><div class="card"><div class="test-bar"><div><h2 class="card-title">实体输入测试 <span class="badge" id="test-status">未开始</span></h2><p class="card-sub">测试期间暂停正常输出；结束测试后恢复。点击板图仅选中，不增加计数。</p></div><button class="btn btn-cyan" id="toggle-test" disabled>开始实体测试</button></div><div class="test-metrics"><div class="metric-box"><span class="metric-label">按压触发覆盖</span><strong class="metric-val" id="metric-press">0 / 20</strong></div><div class="metric-box"><span class="metric-label">扫描状态</span><strong class="metric-val" id="metric-scan">等待设备</strong></div><div class="metric-box"><span class="metric-label">摇杆 ADC</span><strong class="metric-val amber-text" id="metric-adc">未启用</strong></div></div><label class="toggle-row joystick-warning"><span><strong>摇杆已安装，启用模拟轴采样</strong><small>当前摇杆尚未焊接，请保持关闭。安装后再采样与校准。</small></span><input id="joystick-adc" type="checkbox"></label></div></div>
+    <div class="board-card" id="shared-board-card"><div class="card-head"><div><span class="eyebrow">PCB 顶视图 · 主板 + 副板</span><h3 class="card-title">选择你手边的控件</h3></div><div class="board-legends"><span class="badge accent">● 选中</span><span class="badge cyan" id="test-legend" hidden>● 实体触发</span><span class="badge">21 器件 / 30 动作</span></div></div><div class="board-viewport"><svg id="pcb-svg" class="pcb-svg" viewBox="-6 -6 155 113" aria-label="主副 PCB 控件布局"></svg></div><div class="rotary-legend" id="rotary-legend"></div><div class="joystick-strip"><div><strong>摇杆四向</strong><small class="muted">VR1 · 当前未安装</small></div><div id="joystick-directions" class="dir-pills"></div></div><div id="test-detail" hidden><div class="encoder-grid" id="encoder-cards"></div><details class="counts-details"><summary>查看 20 个按压计数</summary><div id="input-counts" class="input-counts"></div></details><div class="kbd-pad" id="keyboard-pad" tabindex="0" role="region" aria-label="电脑端快捷键检查区"><strong>电脑端快捷键检查区</strong><p>结束实体测试并应用配置后，点击此处，再按设备按键。</p><code id="keyboard-output">等待键盘输入</code></div></div></div>
+    <div class="view-stack" id="view-rgb" hidden><div class="rgb-grid"><div class="card"><div class="card-head"><div><h2 class="card-title">灯珠串接定位 · 1–15</h2><p class="card-sub">按真实 DIN → DOUT 顺序编号；点击仅定位，不单灯点亮。</p></div><span class="badge">顶视投影</span></div><div class="board-viewport"><svg id="rgb-svg" class="pcb-svg" viewBox="38 -2 108 109" aria-label="RGB 灯珠实际位置"></svg></div><div class="led-pill-grid" id="led-pills"></div><div class="led-chain-info" id="led-selection"></div><p class="small muted">灯珠焊盘在底面，翻到背面时左右镜像。连续不亮时，也要检查前一颗输出和供电。</p></div><div class="card rgb-settings"><div class="card-head"><div><h2 class="card-title">灯效参数</h2><p class="card-sub">单独应用灯效，保留设备当前按键配置。</p></div><span class="badge amber">32 / 255 上限</span></div><div class="rgb-preview-stage"><div class="rgb-dots-row" id="rgb-dots"></div><span id="rgb-preview-label" class="small muted">浏览器效果示意，实际亮灯以实物为准。</span></div><div class="effect-chips" id="effect-chips"></div><label class="control-row"><span class="control-row-head"><span>颜色</span><code id="rgb-hex"></code></span><input type="color" id="rgb-color" aria-label="灯光颜色"></label><label class="control-row"><span class="control-row-head"><span>亮度</span><code id="brightness-value"></code></span><input type="range" id="brightness" min="0" max="32" aria-label="灯光亮度"></label><label class="control-row"><span class="control-row-head"><span>速度</span><code id="speed-value"></code></span><input type="range" id="speed" min="1" max="10" aria-label="灯效速度"></label><div class="two-fields"><label class="field-label">灯珠数量<input class="select-input" type="number" id="led-count" min="1" max="15"></label><label class="field-label">通道顺序<select class="select-input" id="led-order"><option value="0">GRB</option><option value="1">RGB</option></select></label></div><button class="btn btn-primary full" id="apply-rgb" disabled>应用灯效到设备</button></div></div></div>
+    <div class="action-strip" id="action-strip"><div><strong id="apply-state">本地预设 · 待应用</strong><p class="small muted">应用后回读核对；断电保留请使用固件包。</p></div><div class="action-buttons"><button class="btn btn-secondary" id="make-package">下载预设固件包</button><button class="btn btn-primary" id="apply-profile" disabled>应用完整预设</button></div></div>
+  </section>
+  <aside class="inspector" id="inspector" aria-label="控件属性检查器"></aside>
+</main>
+<dialog id="connect-dialog" aria-labelledby="connect-title"><div class="modal-head"><div><span class="eyebrow">USB 设备</span><h3 id="connect-title">选择目标设备</h3></div><button class="btn btn-ghost" data-close="connect-dialog" aria-label="关闭连接窗口">×</button></div><div class="modal-body"><p class="small muted">选择 <code>Preset Configuration</code>。连接只读取身份和配置；多台设备请明确选择。</p><div id="authorized-list"></div><p id="connect-status" class="small"></p></div><div class="modal-foot"><button class="btn btn-secondary" id="refresh-authorized">刷新已授权设备</button><button class="btn btn-primary" id="authorize-device">选择 USB 设备</button></div></dialog>
+<dialog id="update-dialog" aria-labelledby="update-title"><div class="modal-head"><div><span class="eyebrow">固件升级与恢复</span><h3 id="update-title">从电脑更新，保留恢复入口</h3></div><button class="btn btn-ghost" data-close="update-dialog" aria-label="关闭升级说明">×</button></div><div class="modal-body"><div class="device-card"><div class="device-card-row"><span>项目目标</span><code>nRF52840 / Bootloader 0.6.0</code></div><div class="device-card-row"><span>应用分区</span><code>[0x26000, 0xAD000)</code></div><div class="device-card-row"><span>模板固件</span><code>0.3.1</code></div></div><p>下载后解压固件包，在项目目录使用电脑更新脚本：</p><pre class="command">python tools/usb_update.py list
+python tools/usb_update.py verify 我的预设.uf2 --manifest 我的预设.update.json
+python tools/usb_update.py flash 我的预设.uf2 --manifest 我的预设.update.json --serial 你的16位设备编号 --use-packaged-profile</pre><p class="small muted">这里的文件名与编号需要替换。<code>--use-packaged-profile</code> 明确采用包内预设；普通升级默认保留设备原有持久配置。</p><p class="small muted">正常升级由脚本触发，无需拆壳或操作 RESET。首次安装或应用故障时，保留双复位 / SWD 恢复入口。网页生成固件包，不执行刷写。</p></div><div class="modal-foot"><button class="btn btn-primary" data-close="update-dialog">了解</button></div></dialog>
+<dialog id="hud-dialog" class="hud-dialog" aria-labelledby="hud-title"><div class="modal-head"><div><span class="eyebrow">HUD · 屏幕提示</span><h3 id="hud-title">操作时，一眼找到功能</h3></div><button class="btn btn-ghost" data-close="hud-dialog" aria-label="关闭 HUD 设置">×</button></div><div class="hud-dialog-grid"><div class="hud-canvas"><div id="hud-preview" class="hud-collection"></div><p class="small muted">点击 HUD 仅演示高亮，不发送快捷键。</p></div><div class="hud-options"><label class="field-label">显示布局<select class="select-input" id="hud-layout"><option value="both">通用 + 十字键</option><option value="general">通用 HUD</option><option value="dpad">十字键 HUD</option></select></label><label class="field-label">显示配置来源<select class="select-input" id="hud-source"><option value="draft">本地编辑预览</option><option value="device">设备已回读配置</option></select></label><p class="small muted" id="hud-source-note"></p><label class="field-label">大小 <output id="hud-size-label">100%</output><input type="range" min="85" max="125" step="5" id="hud-size"></label><label class="field-label">预览背景不透明度 <output id="hud-opacity-label">94%</output><input type="range" min="40" max="100" id="hud-opacity"></label><label class="plain-toggle"><input id="hud-shortcuts" type="checkbox">显示快捷键</label><label class="plain-toggle"><input id="hud-live" type="checkbox">监听实体输入</label><p class="small muted">实时监听读取正常工作状态，不进入实体测试。当前不自动同步官方 Console 预设与组合层。</p><button class="btn btn-secondary full" id="hud-demo">演示高亮</button></div></div><div class="modal-foot"><span class="small muted" id="pip-status">置顶窗口需要支持画中画的独立浏览器。</span><button class="btn btn-primary" id="hud-pip">打开置顶 HUD</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>(()=>{'use strict';
+const modules=Object.create(null);
+modules["profile.js"]=(()=>{
+const CONTROLS = [
+  {id:'extra1',name:'新增键 1',ref:'主板 UA12',position:'R1 · C3'},
+  {id:'extra2',name:'新增键 2',ref:'主板 UA14',position:'R1 · C5'},
+  {id:'extra3',name:'新增键 3',ref:'主板 SW11',position:'R2 · C2'},
+  {id:'extra4',name:'新增键 4',ref:'主板 SW12',position:'R3 · C2'},
+  {id:'extra5',name:'新增键 5',ref:'副板 SW23',position:'R4 · C2'},
+  {id:'stickPress',name:'摇杆按压',ref:'主板 VR1',position:'R2 · C1'},
+  {id:'stickUp',name:'摇杆向上',ref:'VR1 Y 轴',position:'低电平'},
+  {id:'stickDown',name:'摇杆向下',ref:'VR1 Y 轴',position:'高电平'},
+  {id:'stickLeft',name:'摇杆向左',ref:'VR1 X 轴',position:'低电平'},
+  {id:'stickRight',name:'摇杆向右',ref:'VR1 X 轴',position:'高电平'}
+];
+const KEYS = [
+  [0,'不发送普通按键'],
+  ...Array.from({length:26},(_,i)=>[4+i,String.fromCharCode(65+i)]),
+  ...Array.from({length:9},(_,i)=>[30+i,String(i+1)]),[39,'0'],
+  [40,'Enter'],[41,'Esc'],[42,'Backspace'],[43,'Tab'],[44,'Space'],
+  [45,'-'],[46,'='],[47,'['],[48,']'],[49,'\\'],[51,';'],[52,"'"],[53,'`'],[54,','],[55,'.'],[56,'/'],
+  ...Array.from({length:12},(_,i)=>[58+i,`F${i+1}`]),
+  [70,'Print Screen'],[71,'Scroll Lock'],[72,'Pause'],[73,'Insert'],[74,'Home'],[75,'Page Up'],[76,'Delete'],[77,'End'],[78,'Page Down'],[79,'右方向键'],[80,'左方向键'],[81,'下方向键'],[82,'上方向键'],
+  [50,'非美式 #'],[57,'Caps Lock'],[83,'Num Lock'],[84,'小键盘 /'],[85,'小键盘 *'],[86,'小键盘 -'],[87,'小键盘 +'],[88,'小键盘 Enter'],
+  ...Array.from({length:9},(_,i)=>[89+i,`小键盘 ${i+1}`]),[98,'小键盘 0'],[99,'小键盘 .'],[100,'非美式 \\'],[101,'菜单'],[102,'电源'],[103,'小键盘 ='],
+  ...Array.from({length:12},(_,i)=>[104+i,`F${i+13}`])
+];
+const MAGIC = new TextEncoder().encode('TBPRF001');
+const isInt=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+function newProfile(name='默认预设') {
+  return {format:'tourbox-studio-profile',version:1,name,
+    actions:CONTROLS.map(()=>({mod:0,key:0})),
+    calibration:{centerX:2048,centerY:2048,threshold:900,hysteresis:150}};
+}
+function validateProfile(p) {
+  if (!p || p.format!=='tourbox-studio-profile' || p.version!==1 || typeof p.name!=='string' || !p.name.trim() || p.name.length>40 || !Array.isArray(p.actions) || p.actions.length!==10) throw Error('预设格式或名称无效');
+  for (const a of p.actions) if (!a || !isInt(a.mod,0,255) || !isInt(a.key,0,115) || (a.key>0 && a.key<4) || !KEYS.some(([key])=>key===a.key)) throw Error('包含不支持的快捷键');
+  const c=p.calibration;
+  if (!c || !isInt(c.centerX,300,3795) || !isInt(c.centerY,300,3795) || !isInt(c.threshold,200,1800) || !isInt(c.hysteresis,0,Math.floor(c.threshold/2))) throw Error('摇杆校准参数超出范围');
+  return {format:'tourbox-studio-profile',version:1,name:p.name.trim(),actions:p.actions.map(a=>({mod:a.mod,key:a.key})),calibration:{centerX:c.centerX,centerY:c.centerY,threshold:c.threshold,hysteresis:c.hysteresis}};
+}
+function crc32(bytes) {
+  let crc=0xffffffff;
+  for (const byte of bytes) {crc^=byte;for(let i=0;i<8;i++) crc=(crc>>>1)^(0xedb88320 & -(crc&1));}
+  return (~crc)>>>0;
+}
+function encodeProfile(input) {
+  const p=validateProfile(input), out=new Uint8Array(40), view=new DataView(out.buffer);
+  out.set(MAGIC); p.actions.forEach((a,i)=>{out[8+2*i]=a.mod;out[9+2*i]=a.key;});
+  ['centerX','centerY','threshold','hysteresis'].forEach((key,i)=>view.setUint16(28+2*i,p.calibration[key],true));
+  view.setUint32(36,crc32(out.subarray(0,36)),true); return out;
+}
+function decodeProfile(bytes,name='设备中的预设') {
+  if (!(bytes instanceof Uint8Array) || bytes.length!==40 || !MAGIC.every((v,i)=>bytes[i]===v)) throw Error('固件预设标记无效');
+  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  if (view.getUint32(36,true)!==crc32(bytes.subarray(0,36))) throw Error('预设校验失败');
+  return validateProfile({format:'tourbox-studio-profile',version:1,name,actions:CONTROLS.map((_,i)=>({mod:bytes[8+2*i],key:bytes[9+2*i]})),calibration:{centerX:view.getUint16(28,true),centerY:view.getUint16(30,true),threshold:view.getUint16(32,true),hysteresis:view.getUint16(34,true)}});
+}
+function patchUf2(source,profile) {
+  if (!(source instanceof Uint8Array) || !source.length || source.length%512) throw Error('固件文件不是有效的 UF2');
+  const out=source.slice(), dv=new DataView(out.buffer), count=out.length/512, image=new Uint8Array(count*256);
+  for (let i=0;i<count;i++) {
+    const b=i*512, addr=dv.getUint32(b+12,true), len=dv.getUint32(b+16,true);
+    if(dv.getUint32(b,true)!==0x0a324655||dv.getUint32(b+4,true)!==0x9e5d5157||dv.getUint32(b+508,true)!==0x0ab16f30||dv.getUint32(b+8,true)!==0x2000||dv.getUint32(b+28,true)!==0xada52840||len!==256||dv.getUint32(b+20,true)!==i||dv.getUint32(b+24,true)!==count||addr!==0x26000+i*256||addr+len>0xad000) throw Error('UF2 地址、机型或数据块不符合目标固件');
+    image.set(out.subarray(b+32,b+288),i*256);
+  }
+  const matches=[];
+  for(let i=0;i+40<=image.length;i++) {
+    if(!MAGIC.every((v,j)=>image[i+j]===v)) continue;
+    try {decodeProfile(image.slice(i,i+40)); matches.push(i);} catch { /* Other compiled constants are not profile records. */ }
+  }
+  if(matches.length!==1) throw Error('未找到唯一有效的固件预设区域');
+  const replacement=encodeProfile(profile), at=matches[0];
+  for(let i=0;i<40;i++) {const pos=at+i, block=Math.floor(pos/256);out[block*512+32+pos%256]=replacement[i];}
+  return out;
+}
+function actionLabel(action) {
+  const parts=[]; for(const [bit,name] of [[1,'Ctrl'],[2,'Shift'],[4,'Alt'],[8,'Win / Cmd']]) if(action.mod&bit) parts.push(name);
+  const key=KEYS.find(([value])=>value===action.key)?.[1]; if(action.key && key) parts.push(key);
+  return parts.length?parts.join(' + '):'未设置';
+}
+
+return {CONTROLS,KEYS,newProfile,validateProfile,crc32,encodeProfile,decodeProfile,patchUf2,actionLabel};
+})();
+modules["pcb-data.js"]=(()=>{
+// Generated by tools/generate-pcb-layout.py; positions in mm.
+const PCB_LAYOUT = {
+  "captured": "2026-11-26",
+  "units": "mm",
+  "view": "top",
+  "main": {
+    "x": 43.0,
+    "y": 0,
+    "width": 100.0,
+    "height": 100.0,
+    "radius": 3.0
+  },
+  "subOutline": [
+    [
+      0.041,
+      48.509
+    ],
+    [
+      0.0,
+      19.688
+    ],
+    [
+      7.0,
+      12.688
+    ],
+    [
+      13.0,
+      12.688
+    ],
+    [
+      17.0,
+      16.688
+    ],
+    [
+      17.0,
+      34.687
+    ],
+    [
+      29.0,
+      34.687
+    ],
+    [
+      29.027,
+      16.688
+    ],
+    [
+      33.0,
+      12.688
+    ],
+    [
+      36.0,
+      12.688
+    ],
+    [
+      43.0,
+      19.688
+    ],
+    [
+      43.0,
+      30.688
+    ],
+    [
+      43.0,
+      33.688
+    ],
+    [
+      43.0,
+      90.688
+    ],
+    [
+      38.0,
+      92.688
+    ],
+    [
+      12.0,
+      92.688
+    ],
+    [
+      10.0,
+      90.688
+    ],
+    [
+      10.0,
+      69.688
+    ],
+    [
+      12.0,
+      67.688
+    ],
+    [
+      12.031,
+      67.688
+    ],
+    [
+      12.061,
+      60.184
+    ],
+    [
+      0.041,
+      49.183
+    ],
+    [
+      0.041,
+      48.509
+    ]
+  ],
+  "junction": {
+    "x": 43.0,
+    "y": [
+      67.461,
+      64.921,
+      62.381,
+      59.841,
+      57.301,
+      54.761,
+      52.221,
+      49.681,
+      47.141,
+      44.601,
+      42.061,
+      39.521
+    ]
+  },
+  "controls": {
+    "main.UA12": {
+      "x": 53.386,
+      "y": 16.356
+    },
+    "main.UA13": {
+      "x": 72.753,
+      "y": 16.356
+    },
+    "main.UA14": {
+      "x": 91.867,
+      "y": 16.356
+    },
+    "main.UB32": {
+      "x": 58.84,
+      "y": 50.189
+    },
+    "main.UA24": {
+      "x": 112.324,
+      "y": 16.464
+    },
+    "main.UA25": {
+      "x": 112.578,
+      "y": 36.657
+    },
+    "main.UB33": {
+      "x": 73.007,
+      "y": 69.687
+    },
+    "main.UB34": {
+      "x": 110.927,
+      "y": 82.769
+    },
+    "main.UB35": {
+      "x": 129.977,
+      "y": 82.769
+    },
+    "main.UA42": {
+      "x": 53.957,
+      "y": 88.738
+    },
+    "main.UA43": {
+      "x": 73.007,
+      "y": 88.738
+    },
+    "main.UA44": {
+      "x": 92.057,
+      "y": 88.738
+    },
+    "main.VR1": {
+      "x": 131.553,
+      "y": 51.948
+    },
+    "main.CE11-1": {
+      "x": 86.399,
+      "y": 43.077
+    },
+    "main.SW11": {
+      "x": 136.183,
+      "y": 98.576
+    },
+    "main.SW12": {
+      "x": 125.896,
+      "y": 98.576
+    },
+    "sub.SW11": {
+      "x": 1.651,
+      "y": 24.281
+    },
+    "sub.ENC3": {
+      "x": 13.5,
+      "y": 22.561
+    },
+    "sub.SW41A": {
+      "x": 22.9,
+      "y": 80.661
+    },
+    "sub.SW22": {
+      "x": 33.02,
+      "y": 25.297
+    },
+    "sub.SW23": {
+      "x": 1.524,
+      "y": 40.918
+    }
+  }
+};
+
+return {PCB_LAYOUT};
+})();
+modules["board-view.js"]=(()=>{
+const {PCB_LAYOUT}=modules["pcb-data.js"];
+
+// ref identifies a physical component; action selects the existing profile slot.
+// Four main-board roles were confirmed on the assembled PCB on 2026-12-03.
+// The ref and electrical matrix also identify existing web-profile slots.
+const PHYSICAL_CONTROLS = [
+  {ref:'main.UA12',label:'新增键 1',matrix:'R1C3',shape:'key',action:0},
+  {ref:'main.UA13',label:'Top',matrix:'R1C4',shape:'key'},
+  {ref:'main.UA14',label:'新增键 2',matrix:'R1C5',shape:'key',action:1},
+  {ref:'main.UA24',label:'C1',matrix:'R2C4',shape:'key'},
+  {ref:'main.UA25',label:'C2',matrix:'R2C5',shape:'key'},
+  {ref:'main.UB32',label:'Tour',matrix:'R3C1',shape:'key'},
+  {ref:'main.UB33',label:'上',matrix:'R3C3',shape:'key'},
+  {ref:'main.UB34',label:'Tall',matrix:'R3C4',shape:'key'},
+  {ref:'main.UB35',label:'Short',matrix:'R3C5',shape:'key'},
+  {ref:'main.UA42',label:'左',matrix:'R4C3',shape:'key'},
+  {ref:'main.UA43',label:'下',matrix:'R4C4',shape:'key'},
+  {ref:'main.UA44',label:'右',matrix:'R4C5',shape:'key'},
+  {ref:'main.CE11-1',label:'Knob',matrix:'R2C3',shape:'dial',detail:'旋转与按压'},
+  {ref:'main.VR1',label:'摇杆按压',matrix:'R2C1',shape:'joystick',action:5,detail:'按压与方向'},
+  {ref:'main.SW11',label:'新增 3',matrix:'R2C2',shape:'side',action:2},
+  {ref:'main.SW12',label:'新增 4',matrix:'R3C2',shape:'side',action:3},
+  {ref:'sub.SW11',label:'Side',matrix:'R1C1',shape:'side'},
+  {ref:'sub.SW22',label:'Scroll 按压',display:'滚轮按压',matrix:'R1C2',shape:'side'},
+  {ref:'sub.SW23',label:'新增 5',matrix:'R4C2',shape:'side',action:4},
+  {ref:'sub.SW41A',label:'Dial',matrix:'R4C1',shape:'dial',detail:'旋转与按压'},
+  {ref:'sub.ENC3',label:'Scroll',shape:'roller',detail:'旋转'}
+];
+
+const physicalControlByRef = ref => PHYSICAL_CONTROLS.find(control=>control.ref===ref);
+const refForAction = action => action>=6 && action<=9 ? 'main.VR1' : PHYSICAL_CONTROLS.find(control=>control.action===action)?.ref;
+
+function shortRef(ref) {
+  const [board,name]=ref.split('.');
+  return `${board==='main'?'主':'副'} ${name}`;
+}
+
+function boardMarkup(layout=PCB_LAYOUT,options={}) {
+  const main=layout.main;
+  const polygon=layout.subOutline.map(([x,y])=>`${x},${y}`).join(' ');
+  const bridges=layout.junction.y.map(y=>`<rect x="${layout.junction.x-0.7}" y="${y-0.22}" width="1.4" height="0.44" rx="0.18"/>`).join('');
+  const controls=PHYSICAL_CONTROLS.map(control=>{
+    const {x,y}=layout.controls[control.ref];
+    const editable=options.all || control.action!==undefined;
+    const ref=shortRef(control.ref);
+    const spoken=`${ref}，${control.label}${control.matrix?'，'+control.matrix:''}${editable?'，可配置':'，由 TourBox Console 配置，名称待核对'}`;
+    const label=editable?(control.display||control.label):`${control.display||control.label}？`;
+    const shape=control.shape==='key'
+      ? '<rect class="pcb-body" x="-7.7" y="-7.7" width="15.4" height="15.4" rx="1.55"/>'
+      : control.shape==='dial'
+        ? '<circle class="pcb-body" r="7.1"/><circle class="pcb-inner" r="5.5"/>'
+        : control.shape==='joystick'
+          ? '<circle class="pcb-body" r="6.3"/><circle class="pcb-inner" r="4.9"/>'
+          : control.shape==='roller'
+            ? '<rect class="pcb-body" x="-5" y="-7" width="10" height="14" rx="3"/>'
+            : '<rect class="pcb-body" x="-4.8" y="-3.7" width="9.6" height="7.4" rx="1.4"/>';
+    const labelClass=control.shape==='side'?'pcb-label pcb-label-small':'pcb-label';
+    const labelY=control.shape==='side'?-0.45:-0.65;
+    const refY=control.shape==='side'?2.0:2.65;
+    const marker=['dial','roller'].includes(control.shape)?`<g class="pcb-rotor" data-rotor="${control.ref}"><path d="M 0 -6.7 L 1.2 -4.6 L -1.2 -4.6 Z"/></g>`:'';
+    return `<g class="pcb-control ${editable?'editable':'console'} ${control.shape}" role="button" tabindex="0" aria-label="${spoken}" aria-pressed="false" data-physical="${control.ref}" transform="translate(${x} ${y})"><title>${spoken}</title>${shape}${marker}<text class="${labelClass}" y="${labelY}">${label}</text><text class="pcb-ref" y="${refY}">${ref}</text></g>`;
+  }).join('');
+  return `<polygon class="pcb-outline pcb-sub" points="${polygon}"/>
+    <rect class="pcb-outline pcb-main" x="${main.x}" y="${main.y}" width="${main.width}" height="${main.height}" rx="${main.radius}"/>
+    <g class="pcb-junction" aria-hidden="true">${bridges}</g>
+    <text class="pcb-board-label" x="46" y="5">主板</text>
+    <text class="pcb-board-label" x="16" y="56">副板</text>
+    ${controls}`;
+}
+
+return {PHYSICAL_CONTROLS,physicalControlByRef,refForAction,boardMarkup};
+})();
+modules["web-profile.js"]=(()=>{
+const {crc32, newProfile, encodeProfile, decodeProfile, validateProfile, KEYS}=modules["profile.js"];
+const {PHYSICAL_CONTROLS}=modules["board-view.js"];
+
+const LEGACY_SLOTS=[2,4,6,11,16,5,26,27,28,29];
+const ROTARIES=['main.CE11-1','sub.SW41A','sub.ENC3'];
+const ACTIONS=[
+  ...Array.from({length:20},(_,i)=>{
+    const c=PHYSICAL_CONTROLS.find(c=>c.matrix===`R${Math.floor(i/5)+1}C${i%5+1}`);
+    return {slot:i,ref:c.ref,name:c.label,detail:c.matrix+' · 按压'};
+  }),
+  ...ROTARIES.flatMap((ref,i)=>['逆时针','顺时针'].map((direction,j)=>({slot:20+i*2+j,ref,name:PHYSICAL_CONTROLS.find(c=>c.ref===ref).label+' '+direction,detail:'旋转'}))),
+  ...['向上','向下','向左','向右'].map((name,i)=>({slot:26+i,ref:'main.VR1',name:'摇杆'+name,detail:'模拟轴'}))
+];
+const int=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi;
+const magic=new TextEncoder().encode('TBWEB001');
+function defaults(name='我的设备') {
+  return {format:'tourbox-studio-profile',version:2,name,mode:0,
+    actions:Array.from({length:30},()=>({mod:0,key:0})),calibration:newProfile().calibration,
+    rgb:{effect:0,brightness:16,r:255,g:110,b:32,speed:5,count:15,order:0},
+    encoders:[{steps:2,reverse:false},{steps:2,reverse:false},{steps:4,reverse:false}]};
+}
+function validate(input) {
+  if(input?.version===1){const old=validateProfile(input),p=defaults(old.name);p.calibration=old.calibration;LEGACY_SLOTS.forEach((slot,i)=>p.actions[slot]=old.actions[i]);return p;}
+  if(!input||input.format!=='tourbox-studio-profile'||input.version!==2||typeof input.name!=='string'||!input.name.trim()||input.name.length>40||!int(input.mode,0,1)||!Array.isArray(input.actions)||input.actions.length!==30)throw Error('预设格式无效');
+  for(const a of input.actions)if(!a||!int(a.mod,0,255)||!int(a.key,0,115)||(a.key>0&&a.key<4))throw Error('按键参数无效');
+  const p=structuredClone(input);
+  p.calibration=validateProfile({...newProfile(),actions:LEGACY_SLOTS.map(i=>p.actions[i]),calibration:p.calibration}).calibration;
+  const r=p.rgb;
+  if(!r||!int(r.effect,0,4)||!int(r.brightness,0,32)||!['r','g','b'].every(k=>int(r[k],0,255))||!int(r.speed,1,10)||!int(r.count,1,15)||!int(r.order,0,1))throw Error('灯光参数超出设备范围');
+  if(!Array.isArray(p.encoders)||p.encoders.length!==3||p.encoders.some(e=>![1,2,4].includes(e.steps)||typeof e.reverse!=='boolean'))throw Error('旋钮参数无效');
+  p.name=p.name.trim();return p;
+}
+function legacyBytes(input){const p=validate(input);return encodeProfile({...newProfile(p.name),actions:LEGACY_SLOTS.map(i=>p.actions[i]),calibration:p.calibration});}
+function encodeWeb(input){
+  const p=validate(input),b=new Uint8Array(96),v=new DataView(b.buffer);b.set(magic);b[8]=1;b[9]=p.mode;b[10]=1;
+  p.actions.forEach((a,i)=>b.set([a.mod,a.key],12+2*i));
+  b.set(['effect','brightness','r','g','b','speed','count','order'].map(k=>p.rgb[k]),72);
+  p.encoders.forEach((e,i)=>{b[80+i]=e.steps;b[83+i]=Number(e.reverse);});v.setUint32(92,crc32(b.subarray(0,92)),true);return b;
+}
+function decodeWeb(b,legacy,name='设备预设'){
+  if(!(b instanceof Uint8Array)||b.length!==96||!magic.every((x,i)=>x===b[i])||b[8]!==1||b[10]>1||b[11]||b.subarray(86,92).some(x=>x)||new DataView(b.buffer,b.byteOffset,96).getUint32(92,true)!==crc32(b.subarray(0,92)))throw Error('设备预设校验失败');
+  const old=decodeProfile(legacy,name),p=defaults(name);p.calibration=old.calibration;p.mode=b[9];
+  p.actions=p.actions.map((_,i)=>({mod:b[12+2*i],key:b[13+2*i]}));
+  if(!b[10])LEGACY_SLOTS.forEach((slot,i)=>p.actions[slot]=old.actions[i]);
+  ['effect','brightness','r','g','b','speed','count','order'].forEach((k,i)=>p.rgb[k]=b[72+i]);
+  p.encoders=p.encoders.map((_,i)=>{if(b[83+i]>1)throw Error('旋钮反向参数无效');return {steps:b[80+i],reverse:!!b[83+i]};});return validate(p);
+}
+function label(a){
+  const parts=[];['Ctrl','Shift','Alt','Win / Cmd','右 Ctrl','右 Shift','右 Alt','右 Win'].forEach((n,i)=>{if(a.mod&(1<<i))parts.push(n);});
+  if(a.key)parts.push(KEYS.find(([k])=>k===a.key)?.[1]||`HID ${a.key}`);return parts.join(' + ')||'未分配';
+}
+function consoleOwned(slot){return !LEGACY_SLOTS.includes(slot);}
+const equal=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+async function patchPackage(source,manifest,input){
+  if(!(source instanceof Uint8Array)||!source.length||source.length%512||source.length>0x10e000)throw Error('UF2 文件无效');
+  const out=source.slice(),dv=new DataView(out.buffer),n=out.length/512,img=new Uint8Array(n*256);
+  for(let i=0;i<n;i++){
+    const b=i*512,expected=[0x0a324655,0x9e5d5157,0x2000,0x26000+i*256,256,i,n,0xada52840];
+    if(expected.some((v,j)=>dv.getUint32(b+j*4,true)!==v)||dv.getUint32(b+508,true)!==0x0ab16f30||out.subarray(b+288,b+508).some(x=>x)||expected[3]+256>0xad000)throw Error('UF2 不符合本设备应用分区');
+    img.set(out.subarray(b+32,b+288),i*256);
+  }
+  const m=new DataView(img.buffer),get=o=>m.getUint32(0x100+o,true),text=new TextDecoder();
+  if(text.decode(img.subarray(256,264))!=='TBUPD001'||get(8)!==2||get(12)!==1||get(16)!==0x26000||get(20)!==0xad000||get(56)!==0x52840||get(24)<0x30000||get(28)>1)throw Error('固件型号或版本不匹配');
+  const end=get(48)-0x26000,oldAt=get(52)-0x26000,webAt=get(60)-0x26000;
+  if(end>img.length||Math.ceil(end/256)!==n||end<320||img.subarray(end).some(x=>x)||oldAt<320||oldAt+40>end||oldAt%4||webAt<320||webAt+96>end||webAt%4||!(oldAt+40<=webAt||webAt+96<=oldAt))throw Error('预设记录地址无效');
+  if(m.getUint32(0,true)<=0x20000008||m.getUint32(0,true)>0x20040000||m.getUint32(0,true)%8||!m.getUint32(4,true))throw Error('固件向量表无效');
+  for(let i=4;i<256;i+=4){const v=m.getUint32(i,true);if(v&&(!(v&1)||(v&~1)<0x26140||(v&~1)>=0x26000+end))throw Error('固件向量越界');}
+  decodeWeb(img.slice(webAt,webAt+96),img.slice(oldAt,oldAt+40));
+  const normalized=img.slice();normalized.fill(0,oldAt,oldAt+40);normalized.fill(0,webAt,webAt+96);
+  const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+  const code=await hash(normalized),build=Array.from(img.subarray(288,304),x=>x.toString(16).padStart(2,'0')).join('');
+  if(manifest?.format!=='tourbox-studio-update'||manifest.schema!==2||manifest.hardware_id!==1||manifest.app_start!==0x26000||manifest.app_limit!==0xad000||manifest.image_size!==end||manifest.profile_offset!==oldAt||manifest.web_profile_offset!==webAt||manifest.profile_size!==40||manifest.web_profile_size!==96||manifest.build_id!==build||manifest.version_number!==get(24)||manifest.code_sha256!==code||manifest.uf2_sha256!==await hash(source))throw Error('固件包完整性校验失败');
+  const p=validate(input);img.set(legacyBytes(p),oldAt);img.set(encodeWeb(p),webAt);
+  for(let i=0;i<n;i++)out.set(img.subarray(i*256,i*256+256),i*512+32);
+  return {uf2:out,manifest:{...manifest,uf2_sha256:await hash(out)}};
+}
+
+
+return {LEGACY_SLOTS,ROTARIES,ACTIONS,defaults,validate,legacyBytes,encodeWeb,decodeWeb,label,consoleOwned,patchPackage,KEYS,equal};
+})();
+modules["device.js"]=(()=>{
+const {decodeProfile}=modules["profile.js"];
+const {decodeWeb,encodeWeb,legacyBytes,validate,equal}=modules["web-profile.js"];
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const HID_FILTER={vendorId:0xc251,productId:0x2005,usagePage:0xff60,usage:0x61};
+const isStudioDevice=d=>d.vendorId===HID_FILTER.vendorId&&d.productId===HID_FILTER.productId&&d.collections?.some(c=>c.usagePage===HID_FILTER.usagePage&&c.usage===HID_FILTER.usage);
+async function authorizedDevices(hid){return (await hid.getDevices()).filter(isStudioDevice);}
+class StudioDevice {
+  constructor(device,{timeoutMs=2500}={}){this.device=device;this.sequence=0;this.tail=Promise.resolve();this.modern=false;this.timeoutMs=timeoutMs;this.testRequested=false;}
+  queued(fn){const result=this.tail.then(fn);this.tail=result.catch(()=>{});return result;}
+  async bounded(p,message='设备响应超时。请关闭其他连接此设备的网页，再重新连接。'){let timer;try{return await Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error(message)),this.timeoutMs))]);}finally{clearTimeout(timer);}}
+  async exchange(bytes){if(!this.device.opened)throw Error('设备已断开');await this.bounded(this.device.sendFeatureReport(0,bytes));const v=await this.bounded(this.device.receiveFeatureReport(0));if(v.byteLength!==64)throw Error('设备报告长度不符');return new Uint8Array(v.buffer,v.byteOffset,v.byteLength).slice();}
+  async command(op,params=[],payload){const b=new Uint8Array(64);b[0]=op;b[1]=this.sequence=(this.sequence+1)&255;b.set(params,2);if(payload)b.set(payload,8);const r=await this.exchange(b);if(new TextDecoder().decode(r.subarray(0,4))!=='TBW1'||r[4]!==1||r[5]!==op||r[6]!==b[1])throw Error('固件未支持此功能，或设备被其他页面占用。');if(r[7]===2)throw Error('设备拒绝了无效或已超时的命令');return r;}
+  async open(progress=()=>{}){
+    let abandoned=false;
+    try{
+      progress('正在打开 USB 配置接口');
+      const opening=this.device.open();
+      // A browser open() may settle after our deadline. Release that late handle.
+      void opening.then(()=>{if(abandoned)return this.release();}).catch(()=>{});
+      await this.bounded(opening,'打开 USB 配置接口超时。请关闭其他设备控制台页面后重试。');
+      progress('正在读取设备配置');
+      const b=new Uint8Array(64);b[0]=0x10;b[1]=++this.sequence;const r=await this.exchange(b);
+      this.modern=new TextDecoder().decode(r.subarray(0,4))==='TBW1'&&r[4]===1&&r[5]===0x10&&r[6]===b[1];
+      if(!this.modern&&new TextDecoder().decode(r.subarray(0,4))!=='TBC1')throw Error('所选设备不是 TourBox Studio');
+      return await this.read();
+    }catch(e){abandoned=true;await this.release().catch(()=>{});throw e;}
+  }
+  async readLegacy(){const r=await this.exchange(new Uint8Array(64));if(new TextDecoder().decode(r.subarray(0,4))!=='TBC1'||r[4]!==1||r[7]!==40)throw Error('设备配置接口不匹配');decodeProfile(r.slice(8,48));return r.slice(8,48);}
+  async readPages(){const b=new Uint8Array(96);for(let page=0;page<2;page++){const r=await this.command(0x11,[page]);if(r[8]!==page||r[9]!==96)throw Error('配置分页无效');b.set(r.subarray(12,60),48*page);}return b;}
+  read(){return this.queued(async()=>{const old=await this.readLegacy();return this.modern?decodeWeb(await this.readPages(),old):validate(decodeProfile(old));});}
+  identity(){return this.queued(async()=>{const r=await this.command(0x15),v=new DataView(r.buffer);if(v.getUint32(36,true)!==1||v.getUint32(40,true)!==0x26000||v.getUint32(44,true)!==0xad000)throw Error('所选设备的硬件布局不匹配');this.serial=[12,8].map(i=>v.getUint32(i,true).toString(16).padStart(8,'0')).join('').toUpperCase();return this.serial;});}
+  async applyLegacy(bytes){const b=new Uint8Array(64);b[0]=1;b.set(bytes,1);const r=await this.exchange(b);if(r[6]!==1||!equal(r.subarray(8,48),bytes))throw Error('设备未确认按键配置');}
+  async commit(web){const token=(this.sequence+1)&255;await this.command(0x12,[0,token],web.subarray(0,48));await this.command(0x12,[1,token],web.subarray(48));let r=await this.command(0x13,[token]);for(let i=0;r[7]===3&&i<20;i++){await delay(20);const v=await this.bounded(this.device.receiveFeatureReport(0));r=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);if(r.length!==64||r[5]!==0x13||r[6]!==this.sequence)throw Error('提交响应不匹配');}if(r[7]!==1||!equal(await this.readPages(),web))throw Error('设备配置回读不一致');}
+  apply(input){return this.queued(async()=>{if(!this.modern)throw Error('完整改键需要 0.3.0 固件');const p=validate(input);await this.applyLegacy(legacyBytes(p));await this.commit(encodeWeb(p));return p;});}
+  applyRGB(rgb){return this.queued(async()=>{if(!this.modern)throw Error('灯效需要 0.3.0 固件');const old=await this.readLegacy(),p=decodeWeb(await this.readPages(),old);p.rgb=rgb;await this.commit(encodeWeb(p));return p;});}
+  test(enabled,joystick=false){return this.queued(async()=>{const r=await this.command(0x14,[Number(enabled),Number(joystick)]);this.testRequested=enabled;return r;});}
+  status(){return this.queued(async()=>{
+    const r=await this.command(0x10),v=new DataView(r.buffer),c=await this.command(0x16),cv=new DataView(c.buffer);
+    return {version:`${r[11]}.${r[10]}.${v.getUint16(8,true)}`,mode:r[12],testing:!!r[13],active:r[14],faults:r[15],stable:v.getUint32(16,true),raw:v.getUint32(20,true),
+      encoders:[24,28,32].map(i=>v.getInt32(i,true)),adc:[v.getInt16(36,true),v.getInt16(38,true)],adcValid:!!r[40],armed:!!r[41],nfc:!!r[43],rgbFault:!!r[55],
+      invalid:[48,50,52].map(i=>v.getUint16(i,true)),counts:Array.from({length:20},(_,i)=>cv.getUint16(8+2*i,true)),generation:cv.getUint16(48,true)};
+  });}
+  async release(){if(this.device.opened)await this.bounded(this.device.close(),'关闭设备连接超时，请刷新页面。');}
+  async close(){try{await this.bounded(this.tail);if(this.device.opened&&this.testRequested)await this.command(0x14,[0]);}finally{this.testRequested=false;await this.release();}}
+}
+
+return {HID_FILTER,isStudioDevice,authorizedDevices,StudioDevice};
+})();
+modules["rgb-data.js"]=(()=>{
+// Generated by tools/generate-rgb-layout.py; top-view LED pad centers in mm.
+const RGB_LEDS = [
+  {
+    "number": 1,
+    "ref": "U17",
+    "x": 88.681,
+    "y": 62.856
+  },
+  {
+    "number": 2,
+    "ref": "U18",
+    "x": 99.349,
+    "y": 62.856
+  },
+  {
+    "number": 3,
+    "ref": "U19",
+    "x": 109.509,
+    "y": 62.856
+  },
+  {
+    "number": 4,
+    "ref": "UA12",
+    "x": 53.385,
+    "y": 11.593
+  },
+  {
+    "number": 5,
+    "ref": "UA13",
+    "x": 72.753,
+    "y": 11.593
+  },
+  {
+    "number": 6,
+    "ref": "UA14",
+    "x": 91.866,
+    "y": 11.593
+  },
+  {
+    "number": 7,
+    "ref": "UA24",
+    "x": 112.324,
+    "y": 11.7
+  },
+  {
+    "number": 8,
+    "ref": "UA25",
+    "x": 112.578,
+    "y": 31.893
+  },
+  {
+    "number": 9,
+    "ref": "UB35",
+    "x": 129.977,
+    "y": 78.007
+  },
+  {
+    "number": 10,
+    "ref": "UB34",
+    "x": 110.927,
+    "y": 78.007
+  },
+  {
+    "number": 11,
+    "ref": "UB33",
+    "x": 73.007,
+    "y": 64.926
+  },
+  {
+    "number": 12,
+    "ref": "UB32",
+    "x": 58.84,
+    "y": 45.426
+  },
+  {
+    "number": 13,
+    "ref": "UA42",
+    "x": 53.957,
+    "y": 83.976
+  },
+  {
+    "number": 14,
+    "ref": "UA43",
+    "x": 73.007,
+    "y": 83.976
+  },
+  {
+    "number": 15,
+    "ref": "UA44",
+    "x": 92.057,
+    "y": 83.976
+  }
+];
+
+return {RGB_LEDS};
+})();
+modules["live-input.js"]=(()=>{
+// Visual displacement only: the physical encoder's detents per revolution are
+// not specified. A configured step advances the marker by 15 degrees.
+function rotationDegrees(phases,steps=1,reverse=false){return phases/steps*15*(reverse?-1:1);}
+
+return {rotationDegrees};
+})();
+const FIRMWARE_BASE64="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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwb7EKVUYyCldRXZ4AIAAAAMMCAAABAABjAAAAZAAAAEAopa0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkNADzZsCABybACAQAAwAAAAAAP8EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADBvsQo=";
+const FIRMWARE_MANIFEST={"format":"tourbox-studio-update","schema":2,"hardware_id":1,"mcu":"nRF52840","board_id":"nRF52840-nicenano","bootloader":"0.6.0","softdevice":"S140 version 6.1.1","uf2_family":2913282112,"app_start":155648,"app_limit":708608,"image_size":25512,"profile_offset":24340,"profile_size":40,"version":"0.3.1","version_number":196609,"auto_start":true,"build_id":"6f67f3b23814888eee4aa85245ff69bb","code_sha256":"9ea984ed1098d23abe26bd9ab9c00f66f0ef445abed5e5c6ef6fa159fe3d54f5","web_profile_offset":24948,"web_profile_size":96,"uf2_sha256":"4b54d3f5c4cc12102992deabd19708acd2e904b81debf120b8f733daea39f9c6"};
+const {ACTIONS,ROTARIES,KEYS,defaults,validate,label,consoleOwned,encodeWeb,legacyBytes,patchPackage,equal}=modules['web-profile.js'];
+const {PHYSICAL_CONTROLS}=modules['board-view.js'];
+const {PCB_LAYOUT}=modules['pcb-data.js'];
+const {RGB_LEDS}=modules['rgb-data.js'];
+const {StudioDevice,HID_FILTER,authorizedDevices,isStudioDevice}=modules['device.js'];
+const {rotationDegrees}=modules['live-input.js'];
+const {crc32}=modules['profile.js'];
+const $=(s,root=document)=>root.querySelector(s),$$=(s,root=document)=>[...root.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={'main.UA12':'新增键 1','main.UA13':'顶键','main.UA14':'新增键 2','main.UA24':'C1','main.UA25':'C2','main.UB32':'菜单键','main.UB33':'上键','main.UB34':'长键','main.UB35':'短键','main.UA42':'左键','main.UA43':'下键','main.UA44':'右键','main.CE11-1':'旋钮','main.VR1':'摇杆','main.SW11':'新增键 3','main.SW12':'新增键 4','sub.SW11':'侧键','sub.SW22':'滚轮按压','sub.SW23':'新增键 5','sub.SW41A':'转盘','sub.ENC3':'滚轮'};
+const STORAGE='tourbox-studio-console-v2',HUD_STORAGE=STORAGE+'-hud';
+const pRef=ref=>PHYSICAL_CONTROLS.find(c=>c.ref===ref);
+const pressSlot=ref=>ACTIONS.find(a=>a.ref===ref&&a.slot<20)?.slot;
+const shortRef=ref=>ref.replace('main.','主板 ').replace('sub.','副板 ');
+const slotTitle=slot=>slot<20?(ROTARIES.includes(ACTIONS[slot].ref)?NAMES[ACTIONS[slot].ref]+'按压':ACTIONS[slot].ref==='main.VR1'?'摇杆按压':NAMES[ACTIONS[slot].ref]):slot<24?NAMES[ACTIONS[slot].ref]+(slot%2?'顺时针':'逆时针'):slot<26?(slot===24?'滚轮向上滚动':'滚轮向下滚动'):'摇杆'+['向上','向下','向左','向右'][slot-26];
+const slotShort=slot=>slot<20?'按压':slot<24?(slot%2?'↻ 顺时针':'↶ 逆时针'):slot<26?(slot===24?'↑ 向上滚动':'↓ 向下滚动'):['↑ 向上','↓ 向下','← 向左','→ 向右'][slot-26];
+const safeRead=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
+let storageAvailable=true;
+function storeValue(key,value){try{localStorage.setItem(key,JSON.stringify(value));storageAvailable=true;}catch{storageAvailable=false;}}
+function sampleProfile(){
+  const p=defaults('创作快捷键 · 示例');p.mode=1;p.hudLabels={};
+  const demo={0:[0,44,'临时平移'],2:[1,6,'复制'],3:[0,5,'画笔'],4:[1,25,'粘贴'],7:[0,40,'确认'],8:[1,29,'撤销'],9:[3,29,'重做'],10:[0,43,'切换面板'],12:[0,82,'上移'],13:[1,22,'保存'],14:[0,44,'临时平移'],15:[0,40,'确认'],17:[0,80,'左移'],18:[0,81,'下移'],19:[0,79,'右移'],20:[0,47,'缩小画笔'],21:[0,48,'放大画笔'],22:[0,80,'上一帧'],23:[0,79,'下一帧'],24:[0,82,'向上移动'],25:[0,81,'向下移动']};
+  for(const [slot,[mod,key,name]] of Object.entries(demo)){p.actions[slot]={mod,key};p.hudLabels[slot]=name;}return p;
+}
+const saved=safeRead(STORAGE);let profiles=[];
+if(Array.isArray(saved?.profiles)){for(const p of saved.profiles.slice(0,80)){try{profiles.push(validate(p));}catch{}}}
+if(!profiles.length)profiles=[sampleProfile(),defaults('Console 兼容 · 空白')];
+let current=Number.isInteger(saved?.current)?Math.max(0,Math.min(saved.current,profiles.length-1)):0;
+let selected=8,tab='keys',selectedLed=1,device=null,readConfig=null,lastStatus=null,busy=false,testing=false,connecting=false;
+let timer=0,pollToken=0,previousEncoders=null,previousCounts=Array(20).fill(0),seen=new Set(),logs=[],liveRefs=new Set(),rotationUntil=new Map(),toastTimer=0;
+let pipWindow=null,demoTimer=0,demoRef='',demoUntil=0,monitorFailures=0;
+const storedHUD=safeRead(HUD_STORAGE)||{};
+const hud={layout:['both','general','dpad'].includes(storedHUD.layout)?storedHUD.layout:'both',source:storedHUD.source==='device'?'device':'draft',size:[85,90,95,100,105,110,115,120,125].includes(storedHUD.size)?storedHUD.size:100,opacity:Number.isInteger(storedHUD.opacity)?Math.max(40,Math.min(100,storedHUD.opacity)):94,shortcuts:storedHUD.shortcuts!==false,live:false};
+const profile=()=>profiles[current];
+const sameConfig=(a,b)=>!!a&&!!b&&equal(encodeWeb(a),encodeWeb(b))&&equal(legacyBytes(a),legacyBytes(b));
+function showToast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3600);}
+function notice(message,error=false){$('#feedback').textContent=message;$('#feedback').classList.toggle('error',error);showToast(message);}
+function save(){storeValue(STORAGE,{profiles,current});$('#local-save').textContent=storageAvailable?'已保存到当前浏览器 · 待应用到设备':'浏览器未允许保存 · 请导出 JSON 备份';}
+function changed(next=profile(),rerender=true){profiles[current]=validate(next);save();renderProfiles();renderModes();renderBoard();renderHUD();renderConnection();if(rerender)renderInspector();}
+function friendlyError(e){return e?.name==='NotAllowedError'?'浏览器未授权设备。请重新选择 Preset Configuration。':e?.message||String(e);}
+async function operation(fn){if(busy)return;busy=true;renderConnection();try{await fn();}catch(e){notice(friendlyError(e),true);}finally{busy=false;renderConnection();if(document.hidden&&testing)try{await stopTest();}catch(e){notice('未确认结束实体测试，请返回页面重试：'+friendlyError(e),true);}}}
+function glyph(ref,value=0,config={steps:2,reverse:false}){
+  const angle=rotationDegrees(value,config.steps,config.reverse),offset=((value/config.steps*(config.reverse?-1:1))%2+2)%2;
+  if(ref==='main.CE11-1')return `<circle class="ctrl-body" r="7.2"/><circle class="ctrl-inner" r="5.2"/><g class="ctrl-rotor" transform="rotate(${angle})"><path class="ctrl-pointer" d="M-.65,-5.9 L.65,-5.9 L.65,-1.3 L-.65,-1.3 Z"/><circle class="ctrl-axis" r="1.35"/></g>`;
+  if(ref==='sub.SW41A')return `<circle class="ctrl-body" r="8"/><circle class="ctrl-inner" r="5.1"/>${Array.from({length:24},(_,i)=>`<path class="ctrl-dial-tick" transform="rotate(${i*15})" d="M0,-6.5 L0,-7.35"/>`).join('')}<g class="ctrl-rotor" transform="rotate(${angle})"><circle class="ctrl-pointer" cx="0" cy="-4.1" r=".8"/><path d="M-2,-1.2 Q0,-2.5 2,-1.2 M-2,1.2 Q0,2.5 2,1.2" fill="none" stroke="#64748b" stroke-width=".4"/></g>`;
+  if(ref==='sub.ENC3')return `<rect class="ctrl-body" x="-4.2" y="-7" width="8.4" height="14" rx="2"/><rect class="ctrl-inner" x="-3.2" y="-6.2" width="6.4" height="12.4" rx="1.2"/>${Array.from({length:6},(_,i)=>`<path class="ctrl-wheel-rib" d="M-2.7,${-5.6+i*1.8+offset*.5} h5.4"/>`).join('')}<path class="ctrl-axis" d="M6,-3 L8,-6 L10,-3 Z M6,3 L8,6 L10,3 Z"/>`;
+  if(ref==='main.VR1')return '<circle class="ctrl-body" r="6.5"/><circle class="ctrl-inner" r="4.5"/><path d="M-2,0h4 M0,-2v4" stroke="#64748b" stroke-width=".45"/>';
+  return pRef(ref)?.shape==='side'?'<rect class="ctrl-body" x="-4.8" y="-3.7" width="9.6" height="7.4" rx="1.4"/>':'<rect class="ctrl-body" x="-7.6" y="-7.6" width="15.2" height="15.2" rx="1.8"/>';
+}
+const miniGlyph=(ref,value=0,config)=>`<svg class="mini-glyph" viewBox="-11 -10 22 20" aria-hidden="true">${glyph(ref,value,config)}</svg>`;
+function boardBase(){const m=PCB_LAYOUT.main;return `<polygon class="pcb-plate-sub" points="${PCB_LAYOUT.subOutline.map(p=>p.join(',')).join(' ')}"/><rect class="pcb-plate" x="${m.x}" y="${m.y}" width="${m.width}" height="${m.height}" rx="${m.radius}"/><g fill="#364250">${PCB_LAYOUT.junction.y.map(y=>`<rect x="42.3" y="${y-.22}" width="1.4" height=".44"/>`).join('')}</g><text class="pcb-board-tag" x="46" y="5">主板 · 100 × 100 mm</text><text class="pcb-board-tag" x="16" y="56">副板</text>`;}
+function renderBoard(){
+  const p=profile(),selectedRef=ACTIONS[selected].ref;
+  $('#pcb-svg').classList.toggle('test-mode',tab==='test');
+  $('#pcb-svg').innerHTML=boardBase()+PHYSICAL_CONTROLS.map(c=>{
+    const xy=PCB_LAYOUT.controls[c.ref],slot=pressSlot(c.ref),ri=ROTARIES.indexOf(c.ref),isRound=ri>=0||c.ref==='main.VR1',side=c.shape==='side';
+    const owned=p.mode===0&&consoleOwned(slot??24),on=testing&&liveRefs.has(c.ref),count=tab==='test'&&slot!==undefined?previousCounts[slot]:0;
+    const cfg=(readConfig||p).encoders[ri],v=testing&&lastStatus&&ri>=0?lastStatus.encoders[ri]:0;
+    let labels=isRound?`<text class="ctrl-label ctrl-name-under" y="${c.ref==='main.VR1'?10:11}">${NAMES[c.ref]}</text><text class="ctrl-ref ctrl-detail-under" y="${c.ref==='main.VR1'?13:14}">${c.ref.split('.')[1]}</text>`:`<text class="ctrl-label ${side?'ctrl-label-sm':''}" y="${side?-1.1:-2.3}">${NAMES[c.ref]}</text><text class="ctrl-ref" y="${side?1.7:1}">${c.ref.split('.')[1]}</text>${!side?`<text class="ctrl-keybind" y="4.2">${esc(owned?'Console':label(p.actions[slot]).replaceAll(' + ','+').slice(0,15))}</text>`:''}`;
+    return `<g class="ctrl-node ${owned?'is-console':''} ${selectedRef===c.ref?'selected':''} ${on?'test-active':''} ${seen.has(slot)?'tested':''}" role="button" tabindex="0" aria-label="${esc(NAMES[c.ref]+'，'+shortRef(c.ref))}" aria-pressed="${selectedRef===c.ref}" data-ref="${c.ref}" transform="translate(${xy.x} ${xy.y})"><title>${esc(NAMES[c.ref]+' · '+shortRef(c.ref)+(c.matrix?' · '+c.matrix:''))}</title>${glyph(c.ref,v,cfg)}${labels}${count?`<text class="ctrl-count" x="7.2" y="-8.2">${count}</text>`:''}</g>`;
+  }).join('');
+  $('#rotary-legend').innerHTML=ROTARIES.map(ref=>`<button data-ref="${ref}" class="${ref===selectedRef?'active':''}" aria-pressed="${ref===selectedRef}">${miniGlyph(ref)}<span>${NAMES[ref]}</span></button>`).join('');
+  $('#joystick-directions').innerHTML=[26,27,28,29].map(slot=>`<button data-slot="${slot}" class="dir-pill ${selected===slot?'active':''}" aria-pressed="${selected===slot}">${slotShort(slot)}<code>${esc(label(p.actions[slot]))}</code></button>`).join('');
+  if(tab==='test')renderTest();
+}
+function renderProfiles(){
+  $('#preset-list').innerHTML=profiles.map((p,i)=>`<button class="preset-item ${i===current?'active':''}" data-profile="${i}" aria-pressed="${i===current}"><span><span class="preset-item-name">${esc(p.name)}</span><span class="preset-item-meta">30 个动作 · ${p.mode?'网页全改键':'Console 兼容'}</span></span>${i===current?'<span class="badge accent">当前</span>':''}</button>`).join('');
+  if(document.activeElement!==$('#profile-name'))$('#profile-name').value=profile().name;
+}
+function renderModes(){
+  $$('[data-mode]').forEach(el=>{const on=Number(el.dataset.mode)===profile().mode;el.classList.toggle('active',on);el.setAttribute('aria-pressed',on);});
+  $('#mode-status').textContent=readConfig?'设备：'+(readConfig.mode?'网页全改键':'Console 兼容'):'本地编辑';
+}
+function select(slot){selected=slot;renderBoard();renderInspector();}
+const roleNote='<div class="slot-notice role-check"><strong>实物映射已核对</strong><br><code>UA24 = C1 · UA25 = C2<br>UB34 = 长键 · UB35 = 短键</code></div>';
+function renderInspector(){
+  const p=profile(),a=ACTIONS[selected],ref=a.ref,c=pRef(ref),rotary=ROTARIES.indexOf(ref),owned=!p.mode&&consoleOwned(selected);
+  if(tab==='rgb'){
+    const led=RGB_LEDS[selectedLed-1];
+    $('#inspector').innerHTML=`<div class="inspector-header"><span class="eyebrow">灯珠定位</span><h2 class="inspector-title">第 ${selectedLed} 颗 <span class="badge accent">${led.ref}</span></h2><div class="meta-tags"><span class="badge">主板底焊</span><span class="badge">顶视投影</span></div></div><div class="slot-card"><div class="slot-head">串接顺序</div><div class="keycap-preview">${selectedLed===1?'MCU':RGB_LEDS[selectedLed-2].ref} → ${led.ref} → ${selectedLed===15?'末端':RGB_LEDS[selectedLed].ref}</div><p class="small muted">点击灯珠只定位实际器件。灯效设置控制整条链路，不会单独点亮选中灯珠。</p></div><div class="slot-notice"><strong>实物核对</strong><br>连续不亮时，从前一颗的输出端开始排查；颜色不对时，核对 GRB / RGB 通道顺序。翻看 PCB 背面时左右镜像。</div><div class="slot-notice"><strong>应用范围</strong><br>“应用灯效到设备”先读取设备配置，仅更新 RGB，保留设备当前按键与工作模式。</div>${roleNote}`;return;
+  }
+  let html=`<div class="inspector-header"><span class="eyebrow">${tab==='test'?'实体输入':'控件属性'}</span><div class="rotary-heading">${miniGlyph(ref)}<div><h2>${NAMES[ref]}</h2><p>${shortRef(ref)}</p></div></div><div class="meta-tags" style="margin-top:12px"><span class="badge ${consoleOwned(selected)?'':'accent'}">${consoleOwned(selected)?'原版控件':'扩展控件'}</span><span class="badge">${c.matrix||'独立编码器'}</span></div></div>`;
+  if(tab==='test'){
+    html+=`<div class="slot-notice"><strong>${testing?'测试进行中 · 正常输出已暂停':'真实输入来自实体设备'}</strong><br>橙色表示鼠标选中；青色表示实际触发。旋钮显示指针转动，转盘显示盘面转动，滚轮显示纹理上下移动。</div><div class="slot-card"><div class="slot-head">最近输入 <span class="badge cyan">实体</span></div><div class="log-list" id="event-log"></div></div><div class="slot-notice">摇杆未安装，保持模拟轴采样关闭。完成测试后恢复正常快捷键输出。</div>${roleNote}`;
+    $('#inspector').innerHTML=html;renderLogs();return;
+  }
+  const related=ACTIONS.filter(x=>x.ref===ref);
+  html+=`<div class="slot-tabs">${related.map(x=>`<button data-slot="${x.slot}" class="${selected===x.slot?'active':''}" aria-pressed="${selected===x.slot}">${slotShort(x.slot)}</button>`).join('')}</div>`;
+  if(ref==='sub.ENC3')html+='<button class="btn btn-secondary btn-sm" data-ref="sub.SW22">查看独立的滚轮按压开关 →</button>';
+  if(ref==='sub.SW22')html+='<button class="btn btn-secondary btn-sm" data-ref="sub.ENC3">查看滚轮上下动作 →</button>';
+  if(owned)html+='<div class="slot-notice">当前由官方 Console 管理。下面保留网页模式的备用快捷键；切换为“网页全改键模式”并应用后生效。</div>';
+  html+=`<div class="slot-card"><div class="slot-head"><span>${slotTitle(selected)}</span><span class="badge ${owned?'':'accent'}">${owned?'网页备用':'当前动作'}</span></div><div class="keycap-preview">${esc(label(p.actions[selected]))}</div><div class="mod-grid">${['Ctrl','Shift','Alt','Win'].map((n,i)=>`<button class="mod-btn ${p.actions[selected].mod&(1<<i)?'active':''}" data-mod="${1<<i}" aria-pressed="${!!(p.actions[selected].mod&(1<<i))}">${n}</button>`).join('')}</div><label class="field-label" for="key-select">普通按键<select class="select-input" id="key-select">${KEYS.map(([v,n])=>`<option value="${v}" ${v===p.actions[selected].key?'selected':''}>${esc(n)}</option>`).join('')}</select></label><details><summary class="small muted">右侧修饰键</summary><div class="mod-grid">${['右 Ctrl','右 Shift','右 Alt','右 Win'].map((n,i)=>`<button class="mod-btn ${p.actions[selected].mod&(16<<i)?'active':''}" data-mod="${16<<i}" aria-pressed="${!!(p.actions[selected].mod&(16<<i))}">${n}</button>`).join('')}</div></details><button class="btn btn-ghost btn-sm" id="clear-key">清除此动作</button></div><label class="field-label">HUD 功能名称<input class="select-input" id="action-name" maxlength="24" placeholder="未填写时显示快捷键" value="${esc(typeof p.hudLabels?.[selected]==='string'?p.hudLabels[selected]:'')}"></label><p class="small muted">功能名称仅用于提示，不改变快捷键。</p>`;
+  if(rotary>=0){html+=`<div class="slot-card"><div class="slot-head">${NAMES[ref]} · 网页模式设置</div><label class="field-label">每步相位数<select class="select-input" id="encoder-steps" data-encoder="${rotary}">${[1,2,4].map(n=>`<option value="${n}" ${p.encoders[rotary].steps===n?'selected':''}>${n} 相位 / 步</option>`).join('')}</select></label><label class="plain-toggle"><input type="checkbox" id="encoder-reverse" data-encoder="${rotary}" ${p.encoders[rotary].reverse?'checked':''}>反转方向</label><p class="small muted">${rotary===2?'向上 / 向下以装配方向为准，可用反转方向校对。':'每个旋转步发送一次按下和松开。'}</p></div>`;}
+  if(ref==='main.VR1')html+=`<div class="slot-card"><div class="slot-head">摇杆校准 <span class="badge amber">未安装</span></div><p class="small muted">安装后启用实体采样；当前不要采用悬空 ADC 读数。</p><div class="calibration-grid">${[['centerX','X 中心'],['centerY','Y 中心'],['threshold','触发阈值'],['hysteresis','回差']].map(([key,name])=>`<label class="field-label">${name}<input class="select-input" data-cal="${key}" type="number" value="${p.calibration[key]}"></label>`).join('')}</div></div>`;
+  html+=roleNote;$('#inspector').innerHTML=html;
+}
+function renderConnection(){
+  const connected=!!device,modern=!!device?.modern,locked=busy||testing;
+  $('#top-status-dot').className='status-dot '+(connected?'connected':'disconnected');
+  $('#top-status-text').textContent=connecting?'连接中':connected?`${device.serial||'旧版设备'}${lastStatus?' · '+lastStatus.version:''}`:'未连接';
+  $('#side-conn-badge').textContent=connected?'已连接':'未连接';$('#side-conn-badge').className='badge '+(connected?'emerald':'amber');
+  $('#open-connect').textContent=connected?'切换':'连接 USB';$('#open-connect').disabled=busy;$('#guide-connect').disabled=busy;
+  $('#connection-guide').hidden=connected;$('#disconnect').hidden=!connected;$('#disconnect').disabled=busy;
+  $('#device-id').textContent=connected?(device.serial||'旧版固件：无法读取编号'):'连接后读取';
+  $('#device-name').textContent=device?.device.productName||'TourBox Studio';$('#device-version').textContent=lastStatus?.version||(connected?'需升级至 0.3.0 或更新':'—');
+  ['apply-profile','apply-rgb'].forEach(id=>$('#'+id).disabled=!modern||locked);
+  $('#read-device').disabled=!connected||locked;$('#toggle-test').disabled=!modern||busy;
+  $('#toggle-test').textContent=testing?'结束实体测试':'开始实体测试';$('#joystick-adc').disabled=testing||busy;
+  $('#test-status').textContent=testing?'进行中 · 输出暂停':'未开始';$('#test-status').className='badge '+(testing?'cyan':'');
+  $('#hud-live').disabled=!modern||testing||busy;$('#hud-live').checked=hud.live;
+  $('#authorize-device').disabled=busy||!navigator.hid||!window.isSecureContext;$('#refresh-authorized').disabled=busy||!navigator.hid;
+  $('#apply-state').textContent=readConfig&&sameConfig(readConfig,profile())?'设备已回读核对 · 内存配置':'本地预设 · 待应用';
+  $('#apply-state').style.color=readConfig&&sameConfig(readConfig,profile())?'var(--emerald)':'';
+  $('#mode-status').textContent=readConfig?'设备：'+(readConfig.mode?'网页全改键':'Console 兼容'):'本地编辑';
+}
+async function switchTab(next){if(next===tab)return;if(testing)await stopTest();tab=next;$$('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===tab);if(el.dataset.tab===tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});['keys','test','rgb'].forEach(t=>$('#view-'+t).hidden=t!==tab);$('#shared-board-card').hidden=tab==='rgb';$('#test-detail').hidden=tab!=='test';$('#test-legend').hidden=tab!=='test';renderBoard();renderInspector();if(tab==='rgb')renderRGB();$('#workspace').scrollTop=0;}
+function renderRGB(){
+  const r=profile().rgb,m=PCB_LAYOUT.main;
+  $('#rgb-svg').innerHTML=`<rect class="pcb-plate" x="${m.x}" y="${m.y}" width="${m.width}" height="${m.height}" rx="3"/><text class="pcb-board-tag" x="46" y="5">主板 · 灯珠顶视投影</text><polyline points="${RGB_LEDS.map(l=>`${l.x},${l.y}`).join(' ')}" fill="none" stroke="#ff6b2c70" stroke-width=".6" stroke-dasharray="1.5 1.2"/>${RGB_LEDS.map(l=>`<g class="led-node" data-led="${l.number}" role="button" tabindex="0" aria-label="第 ${l.number} 颗灯珠，${l.ref}" aria-pressed="${selectedLed===l.number}" transform="translate(${l.x} ${l.y})"><circle r="${selectedLed===l.number?4.1:3.2}" fill="${selectedLed===l.number?'#ff6b2c44':'#1e2432'}" stroke="${selectedLed===l.number?'#ff6b2c':'#677386'}" stroke-width=".6"/><text y=".2" text-anchor="middle" dominant-baseline="central" fill="#f1f5f9" font-size="2.6" font-family="var(--font-mono)">${l.number}</text><text y="6" text-anchor="middle" fill="#94a3b8" font-size="1.9">${l.ref}</text></g>`).join('')}`;
+  $('#led-pills').innerHTML=RGB_LEDS.map(l=>`<button class="led-pill ${l.number===selectedLed?'selected':''}" data-led="${l.number}" aria-pressed="${l.number===selectedLed}"><span class="led-pill-num">#${String(l.number).padStart(2,'0')}</span><span class="led-pill-ref">${l.ref}</span></button>`).join('');
+  $('#led-selection').textContent=`当前：#${selectedLed} ${RGB_LEDS[selectedLed-1].ref} · 前一颗：${selectedLed===1?'MCU P0.06':RGB_LEDS[selectedLed-2].ref} → 后一颗：${selectedLed===15?'链路末端':RGB_LEDS[selectedLed].ref}`;
+  $('#effect-chips').innerHTML=['关闭','常亮','呼吸','彩虹','追逐'].map((name,i)=>`<button class="effect-chip ${r.effect===i?'active':''}" data-effect="${i}" aria-pressed="${r.effect===i}">${name}</button>`).join('');
+  $('#rgb-dots').innerHTML=RGB_LEDS.map(l=>`<span class="rgb-dot-sim" data-dot="${l.number}">${l.number}</span>`).join('');
+  const color='#'+[r.r,r.g,r.b].map(n=>n.toString(16).padStart(2,'0')).join('');$('#rgb-color').value=color;$('#rgb-hex').textContent=color.toUpperCase();
+  $('#brightness').value=r.brightness;$('#brightness-value').textContent=r.brightness+' / 32';$('#speed').value=r.speed;$('#speed-value').textContent=r.speed+' / 10';$('#led-count').value=r.count;$('#led-order').value=r.order;paintRGB(performance.now());
+}
+let lastPaint=0;const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function paintRGB(t){const r=profile().rgb,time=reducedMotion.matches?0:t*r.speed/5000;$$('[data-dot]').forEach((el,i)=>{let power=r.brightness/32,color=`rgb(${r.r},${r.g},${r.b})`;if(!r.effect||i>=r.count)power=0;if(r.effect===2)power*=.15+.85*(1+Math.sin(time*2))/2;if(r.effect===3)color=`hsl(${(i*24+time*40)%360} 85% 60%)`;if(r.effect===4)power*=Math.floor(time*4)%r.count===i?1:.12;el.style.background=power?color:'#202632';el.style.opacity=power?.4+.6*power:.45;el.style.boxShadow=power?`0 0 ${4+power*9}px ${color}`:'none';});}
+function animate(t){if(tab==='rgb'&&!document.hidden&&t-lastPaint>70){paintRGB(t);lastPaint=t;}requestAnimationFrame(animate);}
+function renderLogs(){const el=$('#event-log');if(el)el.innerHTML=logs.length?logs.map(l=>`<div class="log-item">${esc(l.text)}<code>${l.time}</code></div>`).join(''):'<p class="small muted">尚无实体输入记录。</p>';}
+function log(text){logs.unshift({time:new Date().toLocaleTimeString('zh-CN',{hour12:false}),text});logs=logs.slice(0,8);renderLogs();}
+function renderTest(){
+  const s=lastStatus;$('#metric-press').textContent=`${seen.size} / 20`;
+  $('#metric-scan').textContent=!s?'等待设备':s.nfc?'NFC 引脚未释放':s.faults?'扫描异常 '+s.faults:(s.active&7)===7?'按键与旋转已启用':'尚未启用';
+  $('#metric-adc').textContent=!s||!(s.active&8)?'未启用':s.adcValid?`X ${s.adc[0]} / Y ${s.adc[1]}`:'等待采样';
+  $('#encoder-cards').innerHTML=ROTARIES.map((ref,i)=>`<div class="encoder-card">${miniGlyph(ref,s?.encoders[i]||0,(readConfig||profile()).encoders[i])}<div><strong>${NAMES[ref]}</strong><code>相位 ${s?.encoders[i]??'—'} · 异常 ${s?.invalid[i]??'—'}</code><small>${shortRef(ref)}</small></div></div>`).join('');
+  $('#input-counts').innerHTML=Array.from({length:20},(_,i)=>`<div class="count-item ${seen.has(i)?'seen':''}" title="${shortRef(ACTIONS[i].ref)}">${esc(NAMES[ACTIONS[i].ref])}<b>${previousCounts[i]}</b></div>`).join('');
+  if(s?.adcValid&&testing){const c=(readConfig||profile()).calibration,dirs=[s.adc[1]<c.centerY-c.threshold,s.adc[1]>c.centerY+c.threshold,s.adc[0]<c.centerX-c.threshold,s.adc[0]>c.centerX+c.threshold];$$('#joystick-directions [data-slot]').forEach((el,i)=>el.classList.toggle('test-active',dirs[i]));}
+}
+function acceptStatus(s){
+  const now=performance.now(),old=lastStatus;lastStatus=s;liveRefs.clear();
+  s.counts.forEach((n,i)=>{if(s.stable&(1<<i))liveRefs.add(ACTIONS[i].ref);if(hud.live&&old&&old.generation===s.generation&&n!==old.counts[i])rotationUntil.set(ACTIONS[i].ref,now+240);if(testing&&n){seen.add(i);}if(testing&&n!==previousCounts[i])log(`${slotTitle(i)} · 按压 ${n} 次`);});
+  if(testing)previousCounts=s.counts.slice();
+  if(previousEncoders&&(!old||old.generation===s.generation))s.encoders.forEach((n,i)=>{const d=n-previousEncoders[i];if(d){rotationUntil.set(ROTARIES[i],now+240);if(testing)log(`${NAMES[ROTARIES[i]]} · ${i===2?'滚动':'旋转'} ${d>0?'+':''}${d} 相位`);}});
+  previousEncoders=s.encoders.slice();for(const [ref,until] of rotationUntil){if(now<until)liveRefs.add(ref);else rotationUntil.delete(ref);}
+  $('#device-version').textContent=s.version;if(testing)renderBoard();else if(tab==='test')renderTest();renderConnection();paintHUDHighlights();
+}
+function cancelPolling(){++pollToken;clearTimeout(timer);timer=0;}
+function startPolling(){cancelPolling();if(!device||(!testing&&!hud.live))return;const token=pollToken;timer=setTimeout(()=>poll(token),80);}
+async function poll(token){
+  if(token!==pollToken||!device||(!testing&&!hud.live))return;
+  if(busy){timer=setTimeout(()=>poll(token),100);return;}
+  try{const s=await device.status();if(token!==pollToken)return;monitorFailures=0;acceptStatus(s);if(testing&&!s.testing){testing=false;cancelPolling();liveRefs.clear();renderConnection();renderBoard();notice('设备已退出实体测试，正常输出已恢复。');return;}timer=setTimeout(()=>poll(token),90);}
+  catch(e){if(token!==pollToken)return;if(++monitorFailures<2){timer=setTimeout(()=>poll(token),200);return;}cancelPolling();hud.live=false;$('#hud-live').checked=false;liveRefs.clear();if(testing)try{await device?.test(false);testing=false;}catch{}renderConnection();renderBoard();renderHUD();notice('输入监听已中断：'+friendlyError(e)+(testing?' 请点击“结束实体测试”重试。':''),true);}
+}
+async function stopTest(){const was=testing;cancelPolling();if(was&&device){await device.test(false);testing=false;acceptStatus(await device.status());notice('实体测试已结束，正常输出已恢复。');}testing=false;liveRefs.clear();rotationUntil.clear();renderConnection();renderBoard();renderInspector();startPolling();}
+async function disconnect(){
+  const old=device;cancelPolling();testing=false;hud.live=false;device=null;readConfig=null;lastStatus=null;previousEncoders=null;liveRefs.clear();rotationUntil.clear();
+  seen.clear();logs=[];previousCounts=Array(20).fill(0);renderConnection();renderBoard();renderHUD();try{await old?.close();}finally{renderConnection();}
+}
+async function refreshAuthorized(){
+  const list=$('#authorized-list');list.innerHTML='';
+  if(!window.isSecureContext||!navigator.hid){$('#connect-status').textContent='当前浏览器不能直连 USB。请用桌面 Chrome / Edge 打开 HTTPS 或 localhost 页面；本地编辑与导出仍可使用。';return;}
+  const choices=await authorizedDevices(navigator.hid);
+  $('#connect-status').textContent=choices.length?'点击要连接的设备；设备编号将在连接后读取。':'没有已授权的设备。点击“选择 USB 设备”，选择 Preset Configuration。';
+  choices.forEach((d,i)=>{const button=document.createElement('button');button.className='device-pick-item';const title=document.createElement('span');title.textContent=(d.productName||'Preset Configuration')+' · 设备 '+(i+1);const detail=document.createElement('small');detail.textContent=device?.device===d?'当前连接 · '+device.serial:'已授权 · 点击读取身份';title.append(detail);button.append(title);button.onclick=()=>operation(()=>connectSelected(d));list.append(button);});
+}
+async function connectSelected(hid){
+  if(device?.device===hid){$('#connect-dialog').close();return;}
+  await disconnect();connecting=true;renderConnection();const candidate=new StudioDevice(hid);
+  try{const config=await candidate.open(message=>$('#connect-status').textContent=message);let s=null;if(candidate.modern){$('#connect-status').textContent='正在读取唯一编号';await candidate.identity();s=await candidate.status();}device=candidate;readConfig=config;if(s)acceptStatus(s);renderConnection();renderModes();renderHUD();$('#connect-dialog').close();notice(candidate.modern?`已连接 ${candidate.serial}，配置已读取。测试和 RGB 无需切换工作模式。`:'已连接旧版固件；完整改键、实体测试与 RGB 需要 0.3.0 或更新固件。');}
+  catch(e){await candidate.close().catch(()=>{});$('#connect-status').textContent=friendlyError(e);throw e;}finally{connecting=false;renderConnection();}
+}
+function snapshot(config,source){const p=validate(config);if(source&&sameConfig(p,source)){p.name=source.name;p.hudLabels=structuredClone(source.hudLabels||{});}else{const matching=profiles.find(x=>sameConfig(x,p));if(matching){p.name=matching.name;p.hudLabels=structuredClone(matching.hudLabels||{});}}readConfig=p;renderHUD();}
+function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+const fileName=()=>profile().name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/[. ]+$/,'').slice(0,40)||'我的预设';
+function zipStore(entries){
+  const chunks=[],central=[];let offset=0;const encoder=new TextEncoder();
+  for(const [name,content] of entries){const n=encoder.encode(name),data=typeof content==='string'?encoder.encode(content):content,crc=crc32(data),local=new Uint8Array(30+n.length),lv=new DataView(local.buffer);lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x800,true);lv.setUint16(12,0x21,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,n.length,true);local.set(n,30);chunks.push(local,data);
+    const c=new Uint8Array(46+n.length),v=new DataView(c.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint16(14,0x21,true);v.setUint32(16,crc,true);v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,n.length,true);v.setUint32(42,offset,true);c.set(n,46);central.push(c);offset+=local.length+data.length;}
+  const length=central.reduce((sum,c)=>sum+c.length,0),end=new Uint8Array(22),ev=new DataView(end.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);ev.setUint32(12,length,true);ev.setUint32(16,offset,true);return new Blob([...chunks,...central,end],{type:'application/zip'});
+}
+async function makePackage(){
+  const button=$('#make-package');button.disabled=true;button.textContent='正在校验并打包…';
+  try{const p=validate(profile()),source=Uint8Array.from(atob(FIRMWARE_BASE64),c=>c.charCodeAt(0)),result=await patchPackage(source,FIRMWARE_MANIFEST,p),base='tourbox-studio-'+fileName();
+    const readme=`TourBox Studio 预设固件包\n\n预设：${p.name}\n模板固件：0.3.1\n目标：nRF52840 / Bootloader 0.6.0\n应用分区：[0x26000, 0xAD000)\n\n将本包解压，在项目目录调用更新脚本。将下列文件路径替换为实际路径；设备编号通过 list 读取。\n\npython tools/usb_update.py list\npython tools/usb_update.py verify "${base}.uf2" --manifest "${base}.update.json"\npython tools/usb_update.py flash "${base}.uf2" --manifest "${base}.update.json" --serial 你的16位设备编号 --use-packaged-profile\n\n--use-packaged-profile 表示采用这个包中的预设。网页只生成包，不自动刷写。\n预设.json 额外保留本地 HUD 名称；设备固件仅保存快捷键与参数。\n`;
+    const zip=zipStore([[base+'.uf2',result.uf2],[base+'.update.json',JSON.stringify(result.manifest,null,2)],['预设.json',JSON.stringify(p,null,2)],['使用说明.txt',readme]]);download(base+'.zip',zip,'application/zip');notice('已下载固件 ZIP，包含 UF2、校验清单、JSON 备份与使用说明。');
+  }finally{button.disabled=false;button.textContent='下载预设固件包';}
+}
+function hudProfile(){return hud.source==='device'?readConfig:profile();}
+function actionDisplay(p,slot){if(!p)return {title:'尚未读取',key:'连接设备后读取'};if(p.mode===0&&consoleOwned(slot))return {title:'官方 Console 管理',key:'未同步官方预设'};return {title:typeof p.hudLabels?.[slot]==='string'&&p.hudLabels[slot].trim()?p.hudLabels[slot].trim().slice(0,24):label(p.actions[slot]),key:label(p.actions[slot])};}
+function hudMarkup(){
+  const p=hudProfile(),sourceName=hud.source==='device'?'设备已回读':'本地预览',badge=hud.live?'监听实体':'预览',header=name=>`<div class="hud-widget-head"><span>${name}</span><span class="badge ${hud.live?'cyan':''}">${badge}</span></div><div class="hud-profile-name">${esc(p?.name||'连接设备后读取配置')}</div>`,footer=`<div class="hud-foot">${sourceName} · ${p?.mode===0?'原版控件由官方 Console 管理':hud.live?'青色为实体输入':'点击可演示提示'}</div>`;
+  let html='';
+  if(hud.layout!=='dpad')html+=`<section class="hud-widget">${header('通用 HUD')}${[...ROTARIES,'main.UA24','main.UA25','main.UB34','main.UB35'].map(ref=>{
+    const ri=ROTARIES.indexOf(ref),slot=ri>=0?20+ri*2:pressSlot(ref),left=actionDisplay(p,slot),right=ri>=0?actionDisplay(p,slot+1):null;
+    const title=right&&left.title!==right.title?left.title+' / '+right.title:left.title;
+    const keys=right&&left.key!==right.key?(ri===2?'↑ ':'↶ ')+left.key+' · '+(ri===2?'↓ ':'↻ ')+right.key:left.key;
+    const pressRef=ref==='sub.ENC3'?'sub.SW22':ref,press=ri>=0?actionDisplay(p,pressSlot(pressRef)):null;
+    return `<button class="hud-row" data-hud-ref="${ref}" data-hud-press-ref="${pressRef}" aria-label="${NAMES[ref]}：${esc(title)}${press?'；按压 '+esc(press.title):''}">${miniGlyph(ref)}<span>${NAMES[ref]}</span><span><strong>${esc(title)}</strong>${hud.shortcuts?`<small>${esc(keys)}</small>`:''}${press&&p?.mode===1?`<span class="hud-press">按压 · ${esc(press.title)}${hud.shortcuts&&press.key!==press.title?' · '+esc(press.key):''}</span>`:''}</span></button>`;
+  }).join('')}${footer}</section>`;
+  if(hud.layout!=='general')html+=`<section class="hud-widget dpad-widget">${header('十字键 HUD')}<div class="hud-cross">${[['main.UB33','↑','1/2'],['main.UA42','←','2/1'],['main.UA43','↓','3/2'],['main.UA44','→','2/3']].map(([ref,arrow,pos])=>{const a=actionDisplay(p,pressSlot(ref));return `<button class="hud-key" data-hud-ref="${ref}" style="grid-area:${pos}" aria-label="${NAMES[ref]}：${esc(a.title)}"><span>${arrow}</span><strong>${esc(a.title)}</strong>${hud.shortcuts?`<small>${esc(a.key)}</small>`:''}</button>`;}).join('')}<div class="hud-cross-center">十字键<span>方向提示</span></div></div>${footer}</section>`;
+  return html;
+}
+function renderHUD(){
+  const markup=hudMarkup(),targets=[$('#hud-preview')];if(pipWindow&&!pipWindow.closed){const el=pipWindow.document.getElementById('pip-hud');if(el)targets.push(el);}
+  targets.forEach(el=>{el.innerHTML=markup;el.style.setProperty('--hud-size',hud.size/100);el.style.setProperty('--hud-opacity',hud.opacity/100);});
+  $('#hud-layout').value=hud.layout;$('#hud-source').value=hud.source;$('#hud-size').value=hud.size;$('#hud-opacity').value=hud.opacity;$('#hud-size-label').textContent=hud.size+'%';$('#hud-opacity-label').textContent=hud.opacity+'%';$('#hud-shortcuts').checked=hud.shortcuts;$('#hud-live').checked=hud.live;
+  $('#hud-source-note').textContent=hud.source==='draft'?'展示当前编辑的本地预设，尚未代表设备当前动作。':readConfig?'展示最近一次设备回读配置。本地继续编辑不会改变此处。':'尚无设备回读配置。连接后读取，或应用并核对后显示。';
+  $('#hud-sidebar-state').textContent=(hud.source==='draft'?'本地编辑预览':'设备已回读配置')+(hud.live?' · 监听中':'');
+  $('#hud-pip').textContent=pipWindow&&!pipWindow.closed?'关闭置顶 HUD':'打开置顶 HUD';paintHUDHighlights();
+}
+function paintHUDHighlights(){const now=performance.now(),roots=[document];if(pipWindow&&!pipWindow.closed)roots.push(pipWindow.document);for(const root of roots)$$('[data-hud-ref]',root).forEach(el=>{const ref=el.dataset.hudRef,demo=now<demoUntil&&demoRef===ref,ri=ROTARIES.indexOf(ref);el.classList.toggle('live',hud.live&&(liveRefs.has(ref)||liveRefs.has(el.dataset.hudPressRef)));el.classList.toggle('pulse',demo);if(ri>=0){const svg=$('svg',el),config=(readConfig||profile()).encoders[ri];if(svg)svg.innerHTML=glyph(ref,hud.live&&lastStatus?lastStatus.encoders[ri]:demo?(ri===2?4:8):0,config);}});}
+function pulse(ref){demoRef=ref;demoUntil=performance.now()+650;paintHUDHighlights();setTimeout(paintHUDHighlights,670);}
+function demoHUD(){clearInterval(demoTimer);const refs=hud.layout==='dpad'?['main.UB33','main.UA44','main.UA43','main.UA42']:[...ROTARIES,'main.UA24','main.UA25'];let i=0;pulse(refs[i++]);demoTimer=setInterval(()=>{if(i===refs.length){clearInterval(demoTimer);return;}pulse(refs[i++]);},750);}
+async function togglePiP(){
+  if(pipWindow&&!pipWindow.closed){pipWindow.close();pipWindow=null;renderHUD();return;}
+  if(!window.documentPictureInPicture?.requestWindow){$('#pip-status').textContent='此浏览器不支持置顶 HUD。可继续用页内预览，或用桌面 Chrome / Edge 打开此文件。';return;}
+  try{const w=await window.documentPictureInPicture.requestWindow({width:hud.layout==='both'?590:330,height:hud.layout==='dpad'?360:580});pipWindow=w;
+    const style=w.document.createElement('style');style.textContent=$('#console-style').textContent;w.document.head.append(style);w.document.title='TourBox · HUD';w.document.body.className='hud-only';
+    w.document.body.innerHTML='<div class="pip-toolbar"><span>TourBox · 屏幕提示</span><button id="close-pip">关闭</button></div><div id="pip-hud" class="hud-collection"></div><p class="pip-note">保留控制台页面以维持此窗口。透明度仅影响面板背景。</p>';
+    w.document.getElementById('close-pip').onclick=()=>w.close();w.document.addEventListener('click',e=>{const hit=e.target.closest('[data-hud-ref]');if(hit)pulse(hit.dataset.hudRef);});
+    w.addEventListener('pagehide',()=>{if(pipWindow===w)pipWindow=null;$('#pip-status').textContent='置顶 HUD 已关闭，可重新打开。';renderHUD();},{once:true});renderHUD();
+    await new Promise(r=>setTimeout(r,180));if(w.closed){if(pipWindow===w)pipWindow=null;$('#pip-status').textContent='当前内嵌浏览器没有保留画中画窗口。请用桌面 Chrome / Edge 打开此离线文件。';renderHUD();}else $('#pip-status').textContent='置顶 HUD 已打开，可以拖到屏幕边缘并调整窗口大小。';
+  }catch(e){pipWindow=null;$('#pip-status').textContent='未能打开置顶窗口：'+friendlyError(e);renderHUD();}
+}
+function openHUD(){renderHUD();$('#hud-dialog').showModal();}
+function refresh(){renderProfiles();renderModes();renderBoard();renderInspector();renderRGB();renderConnection();renderHUD();}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button,g[role=button]');if(!button||button.disabled)return;
+  if(button.dataset.close){$('#'+button.dataset.close).close();return;}
+  if(button.dataset.tab){void operation(()=>switchTab(button.dataset.tab));return;}
+  if(button.dataset.profile!==undefined){current=Number(button.dataset.profile);save();refresh();return;}
+  if(button.dataset.mode!==undefined){const p=structuredClone(profile());p.mode=Number(button.dataset.mode);changed(p);return;}
+  if(button.dataset.ref){select(ACTIONS.find(a=>a.ref===button.dataset.ref).slot);return;}
+  if(button.dataset.slot!==undefined){select(Number(button.dataset.slot));return;}
+  if(button.dataset.led){selectedLed=Number(button.dataset.led);renderRGB();renderInspector();return;}
+  if(button.dataset.mod){const p=structuredClone(profile());p.actions[selected].mod^=Number(button.dataset.mod);changed(p);return;}
+  if(button.dataset.effect!==undefined){const p=structuredClone(profile());p.rgb.effect=Number(button.dataset.effect);changed(p,false);renderRGB();return;}
+  if(button.dataset.hudRef){pulse(button.dataset.hudRef);return;}
+  if(button.id==='clear-key'){const p=structuredClone(profile());p.actions[selected]={mod:0,key:0};if(p.hudLabels)delete p.hudLabels[selected];changed(p);}
+});
+document.addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key))return;const el=e.target.closest('g[role=button]');if(el){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+document.addEventListener('change',e=>{
+  const el=e.target,p=structuredClone(profile());let isEdit=true;
+  if(el.id==='key-select')p.actions[selected].key=Number(el.value);
+  else if(el.id==='action-name'){p.hudLabels={...(p.hudLabels||{}),[selected]:el.value.trim()};}
+  else if(el.dataset.cal)p.calibration[el.dataset.cal]=Number(el.value);
+  else if(el.id==='encoder-steps')p.encoders[Number(el.dataset.encoder)].steps=Number(el.value);
+  else if(el.id==='encoder-reverse')p.encoders[Number(el.dataset.encoder)].reverse=el.checked;
+  else if(el.id==='profile-name')p.name=el.value.trim();
+  else if(el.id==='led-count')p.rgb.count=Number(el.value);
+  else if(el.id==='led-order')p.rgb.order=Number(el.value);
+  else isEdit=false;
+  if(isEdit)try{changed(p);if(tab==='rgb')renderRGB();}catch(error){notice(friendlyError(error),true);refresh();}
+});
+['rgb-color','brightness','speed'].forEach(id=>$('#'+id).addEventListener('input',e=>{const p=structuredClone(profile());if(id==='rgb-color'){const value=e.target.value;p.rgb.r=parseInt(value.slice(1,3),16);p.rgb.g=parseInt(value.slice(3,5),16);p.rgb.b=parseInt(value.slice(5,7),16);}else p.rgb[id]=Number(e.target.value);changed(p,false);renderRGB();}));
+$('#profile-name').addEventListener('input',e=>{const name=e.target.value.trim();if(name){const p=structuredClone(profile());p.name=name;changed(p,false);}});
+document.addEventListener('input',e=>{if(e.target.id==='action-name'){const p=structuredClone(profile());p.hudLabels={...(p.hudLabels||{}),[selected]:e.target.value.trim()};changed(p,false);}});
+['hud-layout','hud-source','hud-shortcuts'].forEach(id=>$('#'+id).addEventListener('change',e=>{hud[id.slice(4)]=id==='hud-shortcuts'?e.target.checked:e.target.value;storeValue(HUD_STORAGE,{...hud,live:false});renderHUD();}));
+['hud-size','hud-opacity'].forEach(id=>$('#'+id).addEventListener('input',e=>{hud[id.slice(4)]=Number(e.target.value);storeValue(HUD_STORAGE,{...hud,live:false});renderHUD();}));
+$('#hud-live').onchange=()=>{hud.live=$('#hud-live').checked&&!!device?.modern&&!testing;previousEncoders=null;liveRefs.clear();startPolling();renderHUD();};
+$('#hud-demo').onclick=demoHUD;$('#hud-pip').onclick=()=>void togglePiP();$('#open-hud').onclick=openHUD;$('#hud-settings').onclick=openHUD;
+$('#open-update').onclick=()=>$('#update-dialog').showModal();
+function showConnection(){ $('#connect-dialog').showModal();void operation(refreshAuthorized); }
+$('#open-connect').onclick=showConnection;$('#guide-connect').onclick=showConnection;$('#refresh-authorized').onclick=()=>void operation(refreshAuthorized);
+$('#authorize-device').onclick=()=>void operation(async()=>{const choices=(await navigator.hid.requestDevice({filters:[HID_FILTER]})).filter(isStudioDevice);if(!choices.length){$('#connect-status').textContent='未选择设备，可以重新选择。';return;}if(choices.length>1){await refreshAuthorized();return;}await connectSelected(choices[0]);});
+$('#disconnect').onclick=()=>void operation(async()=>{await disconnect();notice('已断开设备连接。');});
+$('#read-device').onclick=()=>void operation(async()=>{const p=await device.read();snapshot(p);profiles.push({...structuredClone(readConfig),name:'设备读取 '+(profiles.length+1)});current=profiles.length-1;save();refresh();notice('已读取设备当前配置为一个新预设，原有本地预设保留。');});
+$('#apply-profile').onclick=()=>void operation(async()=>{const p=validate(profile());cancelPolling();try{await device.apply(p);const actual=await device.read();if(!sameConfig(p,actual))throw Error('设备完整配置回读不一致，请重新读取核对。');snapshot(actual,p);acceptStatus(await device.status());notice(`预设已应用至 ${device.serial} 并回读核对。断电保留请下载预设固件包。`);}catch(e){readConfig=null;renderHUD();throw e;}finally{startPolling();}});
+$('#apply-rgb').onclick=()=>void operation(async()=>{const rgb=structuredClone(profile().rgb);cancelPolling();try{const expected=await device.applyRGB(rgb),actual=await device.read();if(!sameConfig(expected,actual))throw Error('RGB 应用后回读不一致，请重新读取。');snapshot(actual);const s=await device.status();acceptStatus(s);if(s.rgbFault)throw Error('灯效配置已回读，但设备报告灯光驱动故障，请检查连接。');notice('灯效已应用并回读，设备原有按键配置保留。请观察实物亮灯效果。');}catch(e){readConfig=null;renderHUD();throw e;}finally{startPolling();}});
+$('#toggle-test').onclick=()=>void operation(async()=>{if(testing){await stopTest();return;}hud.live=false;cancelPolling();snapshot(await device.read());await device.test(true,$('#joystick-adc').checked);testing=true;seen.clear();logs=[];previousCounts=Array(20).fill(0);previousEncoders=null;liveRefs.clear();rotationUntil.clear();renderInspector();renderHUD();acceptStatus(await device.status());startPolling();notice('实体测试已开始，正常输出已暂停。点击网页板图仅选择控件。');});
+$('#new-profile').onclick=()=>{profiles.push(defaults('新预设 '+(profiles.length+1)));current=profiles.length-1;save();refresh();showToast('已创建本地空白预设');};
+$('#import-profile').onclick=()=>$('#import-file').click();
+$('#import-file').onchange=()=>void operation(async()=>{const file=$('#import-file').files[0];if(!file)return;try{if(file.size>100000)throw Error('JSON 预设文件过大');const p=validate(JSON.parse(await file.text()));profiles.push(p);current=profiles.length-1;save();refresh();notice('已导入 JSON 为新预设。');}finally{$('#import-file').value='';}});
+$('#export-profile').onclick=()=>download(fileName()+'.json',JSON.stringify(validate(profile()),null,2),'application/json');
+$('#make-package').onclick=()=>void operation(makePackage);
+['keydown','keyup'].forEach(type=>$('#keyboard-pad').addEventListener(type,e=>{if(e.key==='Tab'&&!e.ctrlKey&&!e.altKey&&!e.metaKey)return;e.preventDefault();if(!e.isTrusted)return;$('#keyboard-output').textContent=(type==='keydown'?'按下':'松开')+' · '+[e.ctrlKey?'Ctrl':'',e.shiftKey?'Shift':'',e.altKey?'Alt':'',e.metaKey?'Win / Cmd':'',e.code].filter(Boolean).join(' + ')+(e.repeat?' · 重复':'');}));
+navigator.hid?.addEventListener('disconnect',e=>{if(device?.device===e.device)void disconnect().then(()=>notice('USB 设备已拔出，监听已停止。重新插入后点击连接。',true)).catch(error=>notice('USB 设备已拔出：'+friendlyError(error),true));});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&testing)void operation(stopTest);});
+window.addEventListener('pagehide',()=>{cancelPolling();clearInterval(demoTimer);pipWindow?.close();void device?.close().catch(()=>{});});
+refresh();requestAnimationFrame(animate);
+if(!navigator.hid||!window.isSecureContext)$('#feedback').textContent='正在编辑离线预设。当前浏览器不支持直连 USB；连接设备时请用桌面 Chrome / Edge。';
+
+})();</script>
+</body>
+</html>
